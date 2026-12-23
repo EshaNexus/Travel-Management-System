@@ -1,0 +1,40 @@
+{
+  "packages": {
+    "beach": {
+      "name": "Beach weekend",
+      "price": 5000
+    },
+    "hill": {
+      "name": "Hill adventure",
+      "price": 6500
+    },
+    "tea": {
+      "name": "Tea garden trip",
+      "price": 4500
+    },
+    "island": {
+      "name": "Island escape",
+      "price": 8000
+    }
+  },
+  "room": {
+    "Standard room": 2000,
+    "Deluxe room": 3500,
+    "Sea view suite": 6000
+  },
+  "meal": {
+    "No meal": 0,
+    "Breakfast": 500,
+    "Full board": 1500
+  },
+  "transport": {
+    "Bus": 1000,
+    "Train": 800,
+    "Air": 4500
+  },
+  "extras": {
+    "Riding": 500,
+    "Bungee": 1500,
+    "Paragliding": 2500
+  }
+}

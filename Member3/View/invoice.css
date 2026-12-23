@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f6f6f4; color: #17201f; font-size: 14px; }
+nav { display: flex; align-items: center; height: 58px; padding: 0 24px; background: #fff; border-bottom: 1px solid #d5d9d8; }
+nav b { color: #35736d; font-size: 18px; width: 32%; }
+nav a { color: #333; text-decoration: none; margin-right: 80px; }
+nav a.btn { margin: 0 0 0 auto; color: #fff; }
+.btn, button { display: inline-block; background: #35736d; color: #fff; border: 1px solid #35736d; border-radius: 8px; padding: 10px 24px; font-weight: bold; text-align: center; text-decoration: none; cursor: pointer; }
+input, select { display: block; width: 100%; height: 36px; padding: 0 10px; margin-top: 4px; background: #fff; border: 1px solid #a7aeac; border-radius: 8px; }
+label { display: block; font-size: 12px; margin-bottom: 18px; }
+.card { background: #fff; border: 1px solid #d5d9d8; border-radius: 10px; padding: 14px 16px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 6px 12px; }
+.error { color: #b00020; }
+@media (max-width: 700px) { nav a { margin-right: 14px; } nav b { width: auto; margin-right: 14px; } }
+.invoice { max-width: 566px; margin: 26px auto; padding: 14px 26px 38px; }
+h2 { text-align: center; color: #35736d; margin-bottom: 6px; }
+#info { text-align: center; margin-top: 0; font-size: 12px; }
+table { border: 1px solid #d5d9d8; border-radius: 8px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+td, th { border-bottom: 1px solid #d5d9d8; padding: 9px 13px; }
+tr:last-child td { border-bottom: 0; }
+.total { display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; margin-top: 46px; }
+#method { font-size: 13px; }
+.actions { display: flex; gap: 12px; margin-top: 150px; }
+.actions > * { flex: 1; }
+.actions button { background: #fff; color: #35736d; }
+@media print { nav, .actions { display: none; } .actions { margin: 0; } }

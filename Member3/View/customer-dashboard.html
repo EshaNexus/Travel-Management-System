@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<nav>
+    <b>Travel Manager</b>
+    <a href="index.html">Home</a><a href="packages.html">Packages</a><a class="btn" href="../Model/logout.php">Logout</a>
+</nav>
+<div class="layout">
+<div class="side">
+    <a href="#list" class="active">My bookings</a>
+    <a href="#profile">Profile</a>
+    <a href="#paid">Payments</a>
+    <a href="invoice.html">Invoices</a>
+</div>
+<div class="content">
+    <div id="list"><h2>My bookings</h2>
+    <table id="bookings" class="card"></table></div>
+    <div id="paid" hidden><h2>Payments</h2>
+    <table id="payments" class="card"></table></div>
+    <form id="profile" class="card">
+        <h3>Profile (editable)</h3>
+        <div class="two">
+            <label>Name <input name="name"></label>
+            <label>Phone <input name="phone"></label>
+        </div>
+        <div class="two">
+            <label>Email <input name="email"></label>
+            <div><button type="submit">Save changes</button></div>
+        </div>
+        <p id="msg"></p>
+    </form>
+</div>
+</div>
+<script src="../Controller/ajax/dashboard.js"></script>
+<script src="../Controller/offline.js"></script>
+<script src="../Controller/dashboard.js"></script>
+</body>
+</html>
