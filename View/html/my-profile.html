@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Manager | My Profile</title>
+
+    <link rel="stylesheet" href="../css/my-profile.css">
+</head>
+
+<body>
+
+
+    <!-- Top bar: logo, panel name and logout button -->
+    <header class="page-header">
+        <h2>Travel Manager</h2><span>My account</span>
+        <button type="button" onclick="logout()">Logout</button>
+    </header>
+
+
+    <!-- Left side menu -->
+    <nav class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="destination.html">Destinations</a>
+        <a href="package.html">Packages</a>
+        <a href="invoice.html">Payments</a>
+        <a href="my-profile.html" class="active">My profile</a>
+    </nav>
+
+
+    <main>
+
+        <!-- Back button -->
+        <div>
+            <button type="button" class="back-btn" onclick="goBack('index.html')">&larr; Back</button>
+        </div>
+
+
+        <!-- Profile card (the two cards must stay side by side without a space between them) -->
+        <section class="card">
+
+            <h3>Profile</h3>
+
+            <p class="sub">Your personal details</p>
+
+            <!-- Avatar (first letters of the name), name and role badge -->
+            <div class="profile-top">
+
+                <div class="avatar" id="avatar">AK</div>
+
+                <div class="who">
+                    <p class="who-name" id="whoName">Alice Khan</p>
+
+                    <span class="badge">Customer</span>
+                </div>
+
+            </div>
+
+            <form action="../php/my-profile.php" method="post" id="profileForm" novalidate>
+
+                <fieldset class="form-section">
+
+                    <label for="name">Name</label>
+
+                    <input type="text" id="name" name="name" value="Alice Khan" autocomplete="name" required>
+
+                    <label for="phone">Phone</label>
+
+                    <input type="tel" id="phone" name="phone" value="01933000000" autocomplete="tel" required>
+
+                    <label for="email">Email</label>
+
+                    <input type="email" id="email" name="email" value="alice@gmail.com" autocomplete="email" required>
+                    <span class="error" id="emailError"></span>
+
+                    <label for="role">Role</label>
+
+                    <input type="text" id="role" name="role" value="Customer" readonly>
+
+                    <p class="note">Your role is set by the system and can't be changed here.</p>
+
+                </fieldset>
+
+                <p class="error" id="profileError"></p>
+
+                <button type="submit" name="saveProfile" class="save-btn">Save changes</button>
+
+            </form>
+
+        </section><section class="card">
+
+            <h3>Change password</h3>
+
+            <p class="sub">Use at least 8 characters.</p>
+
+            <!-- Change password card: current, new and confirm password -->
+            <form action="../php/my-profile.php" method="post" id="passwordForm" novalidate>
+
+                <fieldset class="form-section">
+
+                    <label for="current-password">Current password</label>
+
+                    <input type="password" id="current-password" name="current-password" placeholder="Enter current password" autocomplete="current-password" required>
+
+                    <label for="new-password">New password</label>
+
+                    <input type="password" id="new-password" name="new-password" placeholder="Enter new password" minlength="8" autocomplete="new-password" required>
+
+                    <label for="confirm-password">Confirm password</label>
+
+                    <input type="password" id="confirm-password" name="confirm-password" placeholder="Repeat new password" minlength="8" autocomplete="new-password" required>
+
+                </fieldset>
+
+                <p class="error" id="passwordError"></p>
+
+                <button type="submit" name="savePassword" class="save-btn password-btn">Update password</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/my-profile.js"></script>
+
+</body>
+
+</html>

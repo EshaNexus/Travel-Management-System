@@ -1,0 +1,115 @@
+:root {
+    --ink: #14211f;
+    --muted: #4a5754;
+    --accent: #0f766e;
+    --accent-dark: #0b5a53;
+    --white: #ffffff;
+    --border: #9aa8a4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 24px;
+    min-height: 100vh;
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: linear-gradient(135deg, #e6f6f3, #c9e6e0);
+}
+
+h1, p { margin: 0; }
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #f5a524;
+    outline-offset: 2px;
+}
+
+
+/* Centered card (same look as the sign in page) */
+.card {
+    width: 100%;
+    max-width: 460px;
+    margin: 60px auto 0;
+    padding: 40px;
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 20px 50px rgba(15, 118, 110, 0.18);
+    text-align: center;
+}
+
+.brand { margin-bottom: 24px; color: var(--accent); font-size: 22px; font-weight: 700; }
+.brand small { display: block; color: var(--muted); font-size: 13px; font-weight: 400; }
+
+/* Round check mark */
+.tick {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #ddf1ee;
+    color: var(--accent);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 72px;
+}
+
+h1 { font-size: 28px; color: var(--accent); }
+
+.subtitle {
+    margin: 6px 0 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e4eae8;
+    color: var(--muted);
+}
+
+
+/* Messages */
+.message {
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.message.success { background: #ddf1ee; color: var(--accent-dark); }
+.message.info { background: #eef1f0; color: var(--ink); }
+
+.count { margin-bottom: 16px; color: var(--muted); }
+
+
+/* Buttons (the link and the button look the same) */
+.actions a,
+.actions button { display: block; width: 100%; margin-bottom: 10px; }
+
+.btn {
+    min-height: 48px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    line-height: 48px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover { background: var(--accent-dark); }
+
+.btn-secondary { background: #eef1f0; color: var(--ink); line-height: normal; }
+.btn-secondary:hover { background: #e0e5e3; }
+
+.note { margin-top: 8px; color: var(--muted); font-size: 12px; }
+.note a { color: var(--accent-dark); font-weight: 600; }
+
+
+@media (max-width: 600px) {
+    .card { margin-top: 24px; padding: 24px; }
+    h1 { font-size: 24px; }
+}

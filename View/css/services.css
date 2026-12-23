@@ -1,0 +1,473 @@
+/* Services page - Travel Manager */
+
+/* ---------- Reset ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    color: #14211f;
+    background: #f6f7f4;
+}
+
+h1, h2, h3, p, ul, figure {
+    margin: 0;
+}
+
+button, input, select {
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* ---------- Header ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 64px;
+    padding: 20px 28px 0 28px;
+    background: #ffffff;
+    border-bottom: 1px solid #dde3e0;
+}
+
+header h2 {
+    display: inline-block;
+    vertical-align: middle;
+    color: #0f766e;
+    font-size: 20px;
+}
+
+header span {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 16px;
+    padding-left: 16px;
+    border-left: 1px solid #dde3e0;
+    color: #4a5754;
+}
+
+header button {
+    position: absolute;
+    top: 13px;
+    right: 28px;
+    height: 38px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+header button:hover {
+    background: #0b5a53;
+}
+
+/* ---------- Sidebar menu ---------- */
+.sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    z-index: 10;
+    width: 240px;
+    padding: 16px 12px;
+    background: #ffffff;
+    border-right: 1px solid #dde3e0;
+    overflow-y: auto;
+}
+
+.menu-title {
+    padding: 4px 12px 10px 12px;
+    color: #6b7a77;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.sidebar a {
+    display: block;
+    margin-bottom: 2px;
+    padding: 10px 12px;
+    border-left: 3px solid #ffffff;
+    border-radius: 8px;
+    color: #14211f;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #ddf1ee;
+}
+
+.sidebar a.active {
+    background: #ddf1ee;
+    border-left: 3px solid #0f766e;
+    color: #0b5a53;
+    font-weight: bold;
+}
+
+.sub-menu {
+    margin: 0 0 6px 18px;
+    padding-left: 8px;
+    border-left: 1px solid #dde3e0;
+}
+
+.sub-menu a {
+    padding: 7px 10px;
+    color: #4a5754;
+    font-size: 13px;
+}
+
+/* ---------- Main area ---------- */
+main {
+    margin-left: 240px;
+    padding: 24px 32px 40px 32px;
+}
+
+main h2 {
+    font-size: 24px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 13px 16px;
+    border: 1px solid #0f766e;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #0b5a53;
+}
+
+.btn-outline {
+    background: #ffffff;
+    color: #0f766e;
+}
+
+.btn-outline:hover {
+    background: #ddf1ee;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    padding: 15px 16px;
+    font-size: 15px;
+}
+
+.back-btn {
+    display: inline-block;
+    vertical-align: top;
+    margin-bottom: 14px;
+    padding: 9px 14px;
+    border: 1px solid #0f766e;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f766e;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background: #ddf1ee;
+}
+
+/* ---------- Photo box ---------- */
+.photo {
+    position: relative;
+    border-radius: 8px;
+    background: #cfe3df;
+    color: #27504a;
+    font-size: 13px;
+    overflow: hidden;
+}
+
+.photo figcaption {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    margin-top: -8px;
+    text-align: center;
+}
+
+.photo img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    width: auto;
+    height: 100%;
+}
+
+/* ---------- Checkbox row ---------- */
+.check {
+    display: block;
+    padding-top: 10px;
+    min-height: 40px;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+}
+
+main h2 {
+    margin-bottom: 4px;
+}
+
+.sub-text {
+    margin-bottom: 16px;
+    color: #4a5754;
+}
+
+/* ---------- Search ---------- */
+.search-row {
+    margin-bottom: 22px;
+}
+
+.search-row input {
+    vertical-align: top;
+    width: 420px;
+    max-width: 80%;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #9aa8a4;
+    border-radius: 8px;
+}
+
+.search-row .btn {
+    vertical-align: top;
+    height: 44px;
+    margin-left: 6px;
+    padding: 0 16px;
+}
+
+/* ---------- Three columns ---------- */
+.services-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+}
+
+.column > h3 {
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #0f766e;
+    font-size: 18px;
+}
+
+.card {
+    margin-bottom: 14px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #dde3e0;
+    border-radius: 12px;
+}
+
+.card.selected {
+    padding: 11px;
+    border: 2px solid #0f766e;
+}
+
+.card .photo {
+    height: 100px;
+    margin-bottom: 10px;
+}
+
+.card h4 {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+}
+
+.card p {
+    margin-bottom: 6px;
+    color: #4a5754;
+}
+
+.card a {
+    color: #0f766e;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.detail {
+    padding: 4px 0 2px 0;
+}
+
+.detail ul {
+    margin: 6px 0 0 0;
+    padding-left: 18px;
+    color: #4a5754;
+}
+
+.card .btn {
+    margin-top: 4px;
+    padding: 11px 16px;
+}
+
+.empty {
+    color: #4a5754;
+}
+
+/* ---------- Your selection ---------- */
+.summary {
+    margin-top: 26px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #dde3e0;
+    border-radius: 10px;
+}
+
+.summary h3 {
+    margin-bottom: 8px;
+    padding-left: 10px;
+    border-left: 3px solid #0f766e;
+    font-size: 16px;
+}
+
+.summary ul {
+    margin-bottom: 8px;
+    padding-left: 18px;
+}
+
+.summary p {
+    color: #4a5754;
+}
+
+.summary .sum {
+    color: #14211f;
+    font-weight: bold;
+}
+
+/* ---------- Mobile and tablet ---------- */
+@media (max-width: 900px) {
+    header {
+        padding: 20px 16px 0 16px;
+    }
+
+    header span {
+        display: none;
+    }
+
+    header button {
+        right: 16px;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 10px 12px;
+        border-right: 0;
+        border-bottom: 1px solid #dde3e0;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 0 4px 4px 0;
+    }
+
+    .sub-menu {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 20px 16px 32px 16px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .services-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Small phones (360px and below) ---------- */
+@media (max-width: 360px) {
+    header h2 {
+        font-size: 18px;
+    }
+
+    header button {
+        padding: 0 14px;
+    }
+
+    main {
+        padding: 16px 12px 28px 12px;
+    }
+}
+
+/* ---------- Static page helpers (no JavaScript) ---------- */
+.card details {
+    margin-bottom: 6px;
+}
+
+.card summary {
+    color: #0f766e;
+    cursor: pointer;
+}
+
+.card:has(input:checked) {
+    padding: 11px;
+    border: 2px solid #0f766e;
+}
+
+.pick {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 9px 16px;
+    border: 1px solid #0f766e;
+    border-radius: 8px;
+    color: #0f766e;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pick input {
+    margin-right: 4px;
+}
+
+.error {
+    min-height: 20px;
+    margin: -14px 0 14px 0;
+    color: #b42318;
+}
+
+.summary .error {
+    margin: 0 0 8px 0;
+}
+
+.summary button {
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+
+/* ---------- PHP messages ---------- */
+.error {
+    color: #b42318;
+}
+
+.success {
+    margin: 8px 0;
+    color: #0f766e;
+    font-weight: 600;
+}

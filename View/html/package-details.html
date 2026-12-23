@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Manager | Package Details</title>
+
+    <link rel="stylesheet" href="../css/package-details.css">
+</head>
+
+<body>
+
+
+    <!-- Top bar: logo, panel name and logout button -->
+    <header class="page-header">
+        <h2>Travel Manager</h2><span>Customer panel</span>
+        <button type="button" onclick="logout()">Logout</button>
+    </header>
+
+
+    <!-- Left side menu -->
+    <nav class="sidebar">
+
+        <p class="menu-title">MENU</p>
+        <a href="index.html">Home</a>
+        <a href="destination.html">Destinations</a>
+        <a href="package.html" class="active">Packages</a>
+        <a href="services.html">Services</a>
+
+        <div class="sub-menu">
+            <a href="services.html#hotels">Hotels</a>
+            <a href="services.html#transport">Transport</a>
+            <a href="services.html#meals">Meals</a>
+        </div>
+        <a href="my-profile.html">My profile</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- Back button -->
+        <div>
+            <button type="button" class="back-btn" onclick="goBack('package.html')">&larr; Back</button>
+        </div>
+
+
+        <!-- Left side: photo gallery and itinerary (later PHP will print the package from the database) -->
+        <section class="left">
+
+            <figure class="gallery">
+
+                <figcaption class="gallery-text">Photo</figcaption>
+
+                <img src="../images/beach1.jpg" alt="Beach weekend view" onerror="this.style.display='none'">
+
+            </figure>
+
+            <p class="caption">Beach weekend view</p>
+
+            <!-- Small photos -->
+            <div class="thumbs">
+
+                <div class="thumb">
+                    Photo 1
+                    <img src="../images/beach1.jpg" alt="Beach weekend view" onerror="this.style.display='none'">
+                </div>
+
+                <div class="thumb">
+                    Photo 2
+                    <img src="../images/beach2.jpg" alt="Beach weekend Hotel room" onerror="this.style.display='none'">
+                </div>
+
+                <div class="thumb">
+                    Photo 3
+                    <img src="../images/beach3.jpg" alt="Beach weekend Local food" onerror="this.style.display='none'">
+                </div>
+
+                <div class="thumb">
+                    Photo 4
+                    <img src="../images/beach4.jpg" alt="Beach weekend Group activity" onerror="this.style.display='none'">
+                </div>
+
+            </div>
+
+            <div class="box">
+                <h3>Itinerary</h3>
+
+                <div>
+
+                    <details class="day" open>
+                        <summary class="day-head">
+                            <span class="day-no">Day 1</span>
+                            <span class="day-title">Journey and check-in</span>
+                            <span class="day-sign"></span>
+                        </summary>
+
+                        <div class="day-body">
+                            <ul class="timeline">
+                            <li><time>07:00</time><b>Departure from Dhaka</b><span>AC bus from pickup point</span></li>
+                            <li><time>14:00</time><b>Hotel check-in</b><span>Room allotment and rest</span></li>
+                            <li><time>17:00</time><b>Sunset at the beach</b><span>Free time and photos</span></li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="day">
+                        <summary class="day-head">
+                            <span class="day-no">Day 2</span>
+                            <span class="day-title">Beach and activities</span>
+                            <span class="day-sign"></span>
+                        </summary>
+
+                        <div class="day-body">
+                            <ul class="timeline">
+                            <li><time>08:00</time><b>Breakfast</b><span>Included at the hotel</span></li>
+                            <li><time>10:00</time><b>Sightseeing</b><span>Local spots with the guide</span></li>
+                            <li><time>15:00</time><b>Horse riding</b><span>Optional extra activity</span></li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="day">
+                        <summary class="day-head">
+                            <span class="day-no">Day 3</span>
+                            <span class="day-title">Check-out and return</span>
+                            <span class="day-sign"></span>
+                        </summary>
+
+                        <div class="day-body">
+                            <ul class="timeline">
+                            <li><time>08:00</time><b>Breakfast</b><span>Included at the hotel</span></li>
+                            <li><time>10:00</time><b>Hotel check-out</b><span>Collect luggage</span></li>
+                            <li><time>11:00</time><b>Return journey</b><span>Back to Dhaka by bus</span></li>
+                            </ul>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+
+        <!-- The two columns must stay side by side without a space between them -->
+        </section><aside class="right">
+
+            <!-- Right side: package information, included items, extra activities and booking -->
+            <h2>Beach weekend</h2>
+
+            <p class="meta">3 days, 2 nights &nbsp;|&nbsp; Tk 12,000 per person</p>
+
+            <ul class="facts">
+                <li>Cox Bazar</li>
+                <li>AC bus</li>
+                <li>Max 20 people</li>
+            </ul>
+
+            <div class="box">
+                <h3>Included</h3>
+
+                <ul class="included">
+                    <li><span class="tick">&#10003;</span>Hotel: Hotel A (Deluxe)</li>
+                    <li><span class="tick">&#10003;</span>Meals: Breakfast, dinner</li>
+                    <li><span class="tick">&#10003;</span>Transport: AC bus</li>
+                    <li class="last"><span class="tick">&#10003;</span>Guide</li>
+                </ul>
+            </div>
+
+            <form action="../php/package-details.php" method="post" id="bookingForm" novalidate>
+
+                <input type="hidden" id="packageId" name="id" value="1">
+
+                <div class="box">
+                    <h3>Extra activities</h3>
+
+                    <div>
+                        <label class="check"><input type="checkbox" name="extras[]" value="Riding"> Riding (+Tk 1,000)</label>
+                    </div>
+                </div>
+
+                <p class="total" id="totalText">Package price: Tk 12,000 per person</p>
+
+                <p class="error" id="bookingError"></p>
+
+                <button type="submit" class="btn btn-block">Book this package</button>
+
+            </form>
+
+        </aside>
+
+    </main>
+
+
+    <script src="../js/package-details.js"></script>
+
+</body>
+
+</html>

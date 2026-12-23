@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Manager | Destinations</title>
+
+    <link rel="stylesheet" href="../css/destination.css">
+</head>
+
+<body>
+
+
+    <!-- Top bar: logo, panel name and logout button -->
+    <header class="page-header">
+        <h2>Travel Manager</h2><span>Customer panel</span>
+        <button type="button" onclick="logout()">Logout</button>
+    </header>
+
+
+    <!-- Left side menu -->
+    <nav class="sidebar">
+
+        <p class="menu-title">MENU</p>
+        <a href="index.html">Home</a>
+        <a href="destination.html" class="active">Destinations</a>
+        <a href="package.html">Packages</a>
+        <a href="services.html">Services</a>
+
+        <div class="sub-menu">
+            <a href="services.html#hotels">Hotels</a>
+            <a href="services.html#transport">Transport</a>
+            <a href="services.html#meals">Meals</a>
+        </div>
+        <a href="my-profile.html">My profile</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- Back button -->
+        <div>
+            <button type="button" class="back-btn" onclick="goBack('index.html')">&larr; Back</button>
+        </div>
+
+
+        <h2>Destinations</h2>
+
+
+        <!-- Search box and type filter -->
+        <form class="filter-box" action="../php/destination.php" method="get" id="searchForm" novalidate>
+
+            <div class="filter-item">
+                <label for="searchBox">SEARCH</label>
+
+                <input type="text" id="searchBox" name="search" placeholder="Type destination name">
+            </div>
+
+            <button type="submit" class="btn">Search</button>
+
+            <div class="filter-item">
+                <label for="typeBox">FILTER</label>
+
+                <select id="typeBox" name="type">
+                    <option value="All">All types</option>
+                    <option value="Beach">Beach</option>
+                    <option value="Hills">Hills</option>
+                    <option value="Tea garden">Tea garden</option>
+                    <option value="Forest">Forest</option>
+                    <option value="Island">Island</option>
+                </select>
+            </div>
+
+        </form>
+
+
+        <!-- Error message -->
+        <p id="message" class="error"></p>
+
+
+        <!-- Destination cards (later PHP will print these from the database) -->
+        <section class="card-row" id="cardRow">
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Cox Bazar</figcaption>
+
+                    <img src="../images/cox-bazar.jpg" alt="Cox Bazar - Beach" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Cox Bazar</h3>
+
+                <p class="type">BEACH</p>
+
+                <p>The longest sea beach in the world.</p>
+
+                <a href="package.html?destination=Cox%20Bazar" class="btn btn-outline">View packages</a>
+
+            </article>
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Sajek</figcaption>
+
+                    <img src="../images/sajek.jpg" alt="Sajek - Hills" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Sajek</h3>
+
+                <p class="type">HILLS</p>
+
+                <p>Beautiful hills above the clouds.</p>
+
+                <a href="package.html?destination=Sajek" class="btn btn-outline">View packages</a>
+
+            </article>
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Sylhet</figcaption>
+
+                    <img src="../images/sylhet.jpg" alt="Sylhet - Tea garden" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Sylhet</h3>
+
+                <p class="type">TEA GARDEN</p>
+
+                <p>Green tea gardens and waterfalls.</p>
+
+                <a href="package.html?destination=Sylhet" class="btn btn-outline">View packages</a>
+
+            </article>
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Bandarban</figcaption>
+
+                    <img src="../images/bandarban.jpg" alt="Bandarban - Hills" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Bandarban</h3>
+
+                <p class="type">HILLS</p>
+
+                <p>Hills, lakes and tribal culture.</p>
+
+                <a href="package.html?destination=Bandarban" class="btn btn-outline">View packages</a>
+
+            </article>
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Sundarbans</figcaption>
+
+                    <img src="../images/sundarbans.jpg" alt="Sundarbans - Forest" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Sundarbans</h3>
+
+                <p class="type">FOREST</p>
+
+                <p>The largest mangrove forest.</p>
+
+                <a href="package.html?destination=Sundarbans" class="btn btn-outline">View packages</a>
+
+            </article>
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Saint Martin</figcaption>
+
+                    <img src="../images/saint-martin.jpg" alt="Saint Martin - Island" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Saint Martin</h3>
+
+                <p class="type">ISLAND</p>
+
+                <p>A small coral island in the sea.</p>
+
+                <a href="package.html?destination=Saint%20Martin" class="btn btn-outline">View packages</a>
+
+            </article>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="../js/destination.js"></script>
+
+</body>
+
+</html>

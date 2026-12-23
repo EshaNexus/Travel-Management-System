@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In | Travel Manager</title>
+  <link rel="stylesheet" href="../css/signin.css">
+</head>
+<body>
+
+  <main class="card">
+
+    
+    <section class="side">
+      <div class="brand">Travel Manager<small>Tour and trip management system</small></div>
+      <h2 class="headline">Plan Together,<br>Travel Better!</h2>
+      <p class="lead">Simple, affordable and convenient trips. Book packages, hotels and transport in one place.</p>
+      <ul class="features">
+        <li>Easy Booking</li>
+        <li>Trusted Packages</li>
+        <li>Secure Payment</li>
+      </ul>
+    </section>
+
+    
+    <section class="main">
+      <h1>Welcome back</h1>
+      <p class="subtitle">Please sign in to your account</p>
+
+      <div class="message" id="formMessage" role="status" hidden></div>
+
+      <form action="../php/signin.php" method="post" id="signinForm" novalidate>
+
+        <fieldset class="role-group">
+          <legend>Sign in as</legend>
+          <div class="role-options">
+            <label class="role-option">
+              <input type="radio" name="role" value="customer" checked>
+              <span>Customer</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="manager">
+              <span>Manager</span>
+            </label>
+            <label class="role-option">
+              <input type="radio" name="role" value="admin">
+              <span>Admin</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email" aria-describedby="emailError">
+          <span class="error" id="emailError" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" aria-describedby="passwordError">
+            <button type="button" class="toggle-pass" id="togglePass">Show</button>
+          </div>
+          <span class="error" id="passwordError" aria-live="polite"></span>
+        </div>
+
+        <div class="row-between">
+          <label class="check" for="remember">
+            <input type="checkbox" id="remember" name="remember"> Remember Me
+          </label>
+          <a href="#" id="forgotLink">Forgot Password?</a>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Sign In</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </div>
+      </form>
+
+      <p class="switch">Don't have an account? <a href="register.html">Create an account</a></p>
+
+      <details class="demo">
+        <summary>Demo accounts (for testing)</summary>
+        <p>Esha (customer): esha@travel.com / Esha@123</p>
+        <p>Manager: manager@travel.com / Manager@123</p>
+        <p>Admin: admin@travel.com / Admin@123</p>
+      </details>
+    </section>
+
+  </main>
+
+  <script src="../js/signin.js"></script>
+</body>
+</html>

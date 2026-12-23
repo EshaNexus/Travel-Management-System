@@ -1,0 +1,197 @@
+:root {
+  --ink: #14211f;
+  --muted: #4a5754;
+  --accent: #0f766e;
+  --accent-dark: #0b5a53;
+  --white: #ffffff;
+  --border: #9aa8a4;
+  --error: #b42318;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: linear-gradient(135deg, #e6f6f3, #c9e6e0);
+}
+
+h1, h2, p, ul { margin: 0; }
+
+a { color: var(--accent-dark); font-weight: 600; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #f5a524;
+  outline-offset: 2px;
+}
+
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  width: 100%;
+  max-width: 1000px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 20px 50px rgba(15, 118, 110, 0.18);
+  overflow: hidden;
+}
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 40px;
+  color: var(--white);
+  background: linear-gradient(160deg, #0f766e, #0d5f59);
+}
+
+.brand { font-size: 22px; font-weight: 700; }
+.brand small { display: block; font-size: 13px; font-weight: 400; opacity: 0.9; }
+
+.headline { font-size: 30px; line-height: 1.2; }
+.lead { color: #e3f4f1; }
+
+.features { list-style: none; padding: 0; display: grid; gap: 10px; }
+
+.features li {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.features li::before { content: "\2713"; margin-right: 8px; font-weight: 700; }
+
+
+.main { padding: 40px; }
+
+.main h1 { font-size: 28px; color: var(--accent); }
+
+.subtitle {
+  margin: 4px 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e4eae8;
+  color: var(--muted);
+}
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+
+label { font-size: 13px; font-weight: 700; }
+
+input[type="email"],
+input[type="text"],
+input[type="tel"],
+input[type="password"] {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+
+input::placeholder { color: #66726f; }
+
+.field.invalid input { border-color: var(--error); }
+.field.valid input { border-color: var(--accent); }
+
+.error { min-height: 18px; color: var(--error); font-size: 12px; }
+
+
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 64px; }
+
+.toggle-pass {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--accent-dark);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+
+.actions { display: grid; gap: 10px; }
+
+.btn {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:hover { background: var(--accent-dark); }
+
+.btn-secondary { background: #eef1f0; color: var(--ink); }
+.btn-secondary:hover { background: #e0e5e3; }
+
+
+.message {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.message[hidden] { display: none; }
+.message.success { background: #ddf1ee; color: var(--accent-dark); }
+.message.error-box { background: #fbe0e0; color: #8a1f1f; }
+.message.info { background: #eef1f0; color: var(--ink); }
+
+.switch { margin-top: 18px; text-align: center; color: var(--muted); }
+
+.demo { margin-top: 14px; font-size: 12px; color: var(--muted); }
+.demo summary { cursor: pointer; font-weight: 600; }
+
+
+@media (max-width: 800px) {
+  .card { grid-template-columns: 1fr; }
+  .side { padding: 24px; }
+  .features { display: none; }
+  .main { padding: 24px; }
+}
+
+/* Small help text under the password box */
+.hint { color: var(--muted); font-size: 12px; }

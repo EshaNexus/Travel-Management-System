@@ -1,0 +1,604 @@
+/* Package details page - Travel Manager */
+
+/* ---------- Reset ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    color: #14211f;
+    background: #f6f7f4;
+}
+
+h1, h2, h3, p, ul, figure {
+    margin: 0;
+}
+
+button, input, select {
+    font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* ---------- Header ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 64px;
+    padding: 20px 28px 0 28px;
+    background: #ffffff;
+    border-bottom: 1px solid #dde3e0;
+}
+
+header h2 {
+    display: inline-block;
+    vertical-align: middle;
+    color: #0f766e;
+    font-size: 20px;
+}
+
+header span {
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 16px;
+    padding-left: 16px;
+    border-left: 1px solid #dde3e0;
+    color: #4a5754;
+}
+
+header button {
+    position: absolute;
+    top: 13px;
+    right: 28px;
+    height: 38px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+header button:hover {
+    background: #0b5a53;
+}
+
+/* ---------- Sidebar menu ---------- */
+.sidebar {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    bottom: 0;
+    z-index: 10;
+    width: 240px;
+    padding: 16px 12px;
+    background: #ffffff;
+    border-right: 1px solid #dde3e0;
+    overflow-y: auto;
+}
+
+.menu-title {
+    padding: 4px 12px 10px 12px;
+    color: #6b7a77;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.sidebar a {
+    display: block;
+    margin-bottom: 2px;
+    padding: 10px 12px;
+    border-left: 3px solid #ffffff;
+    border-radius: 8px;
+    color: #14211f;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #ddf1ee;
+}
+
+.sidebar a.active {
+    background: #ddf1ee;
+    border-left: 3px solid #0f766e;
+    color: #0b5a53;
+    font-weight: bold;
+}
+
+.sub-menu {
+    margin: 0 0 6px 18px;
+    padding-left: 8px;
+    border-left: 1px solid #dde3e0;
+}
+
+.sub-menu a {
+    padding: 7px 10px;
+    color: #4a5754;
+    font-size: 13px;
+}
+
+/* ---------- Main area ---------- */
+main {
+    margin-left: 240px;
+    padding: 24px 32px 40px 32px;
+}
+
+main h2 {
+    font-size: 24px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 13px 16px;
+    border: 1px solid #0f766e;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #0b5a53;
+}
+
+.btn-outline {
+    background: #ffffff;
+    color: #0f766e;
+}
+
+.btn-outline:hover {
+    background: #ddf1ee;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    padding: 15px 16px;
+    font-size: 15px;
+}
+
+.back-btn {
+    display: inline-block;
+    vertical-align: top;
+    margin-bottom: 14px;
+    padding: 9px 14px;
+    border: 1px solid #0f766e;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f766e;
+    font-weight: bold;
+}
+
+.back-btn:hover {
+    background: #ddf1ee;
+}
+
+/* ---------- Photo box ---------- */
+.photo {
+    position: relative;
+    border-radius: 8px;
+    background: #cfe3df;
+    color: #27504a;
+    font-size: 13px;
+    overflow: hidden;
+}
+
+.photo figcaption {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    margin-top: -8px;
+    text-align: center;
+}
+
+.photo img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    width: auto;
+    height: 100%;
+}
+
+/* ---------- Checkbox row ---------- */
+.check {
+    display: block;
+    padding-top: 10px;
+    min-height: 40px;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    margin: 0 10px 0 0;
+    vertical-align: middle;
+}
+
+/* ---------- Two columns ---------- */
+.left {
+    display: inline-block;
+    vertical-align: top;
+    width: 61%;
+}
+
+.right {
+    display: inline-block;
+    vertical-align: top;
+    position: sticky;
+    top: 88px;
+    width: 35%;
+    margin-left: 2.5%;
+}
+
+/* ---------- Gallery ---------- */
+.gallery {
+    position: relative;
+    height: 0;
+    padding-top: 50%;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: #cfe3df;
+    overflow: hidden;
+}
+
+.gallery-text {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    margin-top: -8px;
+    text-align: center;
+    color: #27504a;
+}
+
+.gallery img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    width: auto;
+    height: 100%;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    margin-top: -20px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #0b5a53;
+    font-size: 16px;
+}
+
+.arrow-prev {
+    left: 12px;
+}
+
+.arrow-next {
+    right: 12px;
+}
+
+.counter {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 2;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: #2c3a38;
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.caption {
+    margin-bottom: 14px;
+    color: #4a5754;
+    font-size: 13px;
+}
+
+.thumbs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.thumb {
+    position: relative;
+    height: 64px;
+    padding: 0;
+    border: 2px solid #cfe3df;
+    border-radius: 8px;
+    background: #cfe3df;
+    color: #27504a;
+    font-size: 12px;
+    overflow: hidden;
+}
+
+.thumb img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    width: auto;
+    height: 100%;
+}
+
+.thumb:hover {
+    border: 2px solid #9fc7bf;
+}
+
+.thumb.active {
+    border: 2px solid #0f766e;
+}
+
+/* ---------- Boxes ---------- */
+.box {
+    margin-bottom: 14px;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #dde3e0;
+    border-radius: 10px;
+}
+
+.box h3 {
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 3px solid #0f766e;
+    font-size: 15px;
+}
+
+/* ---------- Itinerary ---------- */
+.day {
+    border-top: 1px solid #dde3e0;
+}
+
+.day:first-child {
+    border-top: 0;
+}
+
+.day-head {
+    position: relative;
+    padding: 10px 40px 10px 0;
+}
+
+.day-no {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: #ddf1ee;
+    color: #0b5a53;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.day-title {
+    display: inline-block;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.day-sign {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    color: #0f766e;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.day-body {
+    display: none;
+}
+
+.timeline {
+    margin: 0 0 12px 6px;
+    padding: 0 0 0 16px;
+    border-left: 2px solid #cfe3df;
+    list-style: none;
+}
+
+.timeline li {
+    position: relative;
+    padding: 6px 0 6px 58px;
+}
+
+.timeline time {
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 44px;
+    color: #0b5a53;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.timeline b {
+    display: block;
+}
+
+.timeline span {
+    display: block;
+    color: #4a5754;
+    font-size: 13px;
+}
+
+/* ---------- Right column ---------- */
+.right h2 {
+    margin-bottom: 6px;
+    font-size: 24px;
+}
+
+.meta {
+    margin-bottom: 14px;
+    color: #4a5754;
+}
+
+.facts {
+    margin-bottom: 6px;
+    padding: 0;
+    list-style: none;
+}
+
+.facts li {
+    display: inline-block;
+    margin: 0 8px 8px 0;
+    padding: 4px 12px;
+    border: 1px solid #dde3e0;
+    border-radius: 99px;
+    background: #ffffff;
+    color: #4a5754;
+    font-size: 13px;
+}
+
+.included {
+    padding: 0;
+    list-style: none;
+}
+
+.included li {
+    padding: 7px 0;
+    border-bottom: 1px dashed #dde3e0;
+}
+
+.included li.last {
+    border-bottom: 0;
+}
+
+.tick {
+    margin-right: 10px;
+    color: #0f766e;
+    font-weight: bold;
+}
+
+.total {
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+
+/* ---------- Mobile and tablet ---------- */
+@media (max-width: 900px) {
+    header {
+        padding: 20px 16px 0 16px;
+    }
+
+    header span {
+        display: none;
+    }
+
+    header button {
+        right: 16px;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        padding: 10px 12px;
+        border-right: 0;
+        border-bottom: 1px solid #dde3e0;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        margin: 0 4px 4px 0;
+    }
+
+    .sub-menu {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 20px 16px 32px 16px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .left,
+    .right {
+        display: block;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .right {
+        position: static;
+    }
+}
+
+/* ---------- Small phones (360px and below) ---------- */
+@media (max-width: 360px) {
+    header h2 {
+        font-size: 18px;
+    }
+
+    header button {
+        padding: 0 14px;
+    }
+
+    main {
+        padding: 16px 12px 28px 12px;
+    }
+}
+
+/* ---------- Static page helpers (no JavaScript) ---------- */
+.day-head {
+    list-style: none;
+    cursor: pointer;
+}
+
+.day-head::-webkit-details-marker {
+    display: none;
+}
+
+.day-body {
+    display: block;
+}
+
+.day-sign::after {
+    content: "+";
+}
+
+.day[open] .day-sign::after {
+    content: "\2212";
+}
+
+.error {
+    min-height: 20px;
+    margin-bottom: 8px;
+    color: #b42318;
+}
+
+button.btn-block {
+    width: 100%;
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+
+/* ---------- PHP messages ---------- */
+.error {
+    color: #b42318;
+}
+
+.success {
+    margin: 8px 0;
+    color: #0f766e;
+    font-weight: 600;
+}

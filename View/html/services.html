@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Manager | Services</title>
+
+    <link rel="stylesheet" href="../css/services.css">
+</head>
+
+<body>
+
+
+    <!-- Top bar: logo, panel name and logout button -->
+    <header class="page-header">
+        <h2>Travel Manager</h2><span>Customer panel</span>
+        <button type="button" onclick="logout()">Logout</button>
+    </header>
+
+
+    <!-- Left side menu -->
+    <nav class="sidebar">
+
+        <p class="menu-title">MENU</p>
+        <a href="index.html">Home</a>
+        <a href="destination.html">Destinations</a>
+        <a href="package.html">Packages</a>
+        <a href="services.html" class="active">Services</a>
+
+        <div class="sub-menu">
+            <a href="services.html#hotels">Hotels</a>
+            <a href="services.html#transport">Transport</a>
+            <a href="services.html#meals">Meals</a>
+        </div>
+        <a href="my-profile.html">My profile</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- Back button -->
+        <div>
+            <button type="button" class="back-btn" onclick="goBack('package.html')">&larr; Back</button>
+        </div>
+
+
+        <h2>Services</h2>
+
+        <p class="sub-text">Choose a hotel, transport and meal plan for your trip.</p>
+
+
+        <!-- Search box (the input and the button must stay side by side without a space) -->
+        <form action="../php/services.php" method="get" id="searchForm" novalidate>
+
+            <div class="search-row">
+                <input type="text" id="searchBox" name="search" placeholder="Search hotels, transport or meals"><button type="submit" class="btn">Search</button>
+            </div>
+
+            <p class="error" id="searchError"></p>
+
+        </form>
+
+
+        <!-- Select one hotel, transport and meal (later PHP will print these cards from the database) -->
+        <form action="../php/services.php" method="post" id="servicesForm" novalidate>
+
+            <div class="services-row">
+
+                <section class="column" id="hotels">
+                    <h3>Hotels and rooms</h3>
+
+                    <div>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/hotel-a.jpg" alt="Hotel A - Deluxe" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Hotel A - Deluxe</h4>
+
+                        <p>Tk 3,500 / night</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>Comfortable deluxe room with a sea view.</p>
+                                <ul><li>AC room with sea view</li><li>Breakfast included</li><li>Free Wi-Fi</li><li>Check-in 2 PM, check-out 11 AM</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="hotel" value="Hotel A - Deluxe"> Select</label>
+
+                    </article>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/hotel-b.jpg" alt="Hotel B - Standard" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Hotel B - Standard</h4>
+
+                        <p>Tk 2,200 / night</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>Simple and clean room at a good price.</p>
+                                <ul><li>AC twin bed room</li><li>Near the main road</li><li>Free Wi-Fi</li><li>Check-in 2 PM, check-out 11 AM</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="hotel" value="Hotel B - Standard"> Select</label>
+
+                    </article>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/hotel-c.jpg" alt="Hotel C - Suite" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Hotel C - Suite</h4>
+
+                        <p>Tk 5,500 / night</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>Large suite for families and small groups.</p>
+                                <ul><li>Living area and balcony</li><li>Breakfast included</li><li>Free Wi-Fi</li><li>Up to 4 guests</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="hotel" value="Hotel C - Suite"> Select</label>
+
+                    </article>
+
+                    </div>
+                </section>
+
+                <section class="column" id="transport">
+                    <h3>Transport</h3>
+
+                    <div>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/bus.jpg" alt="Bus - AC / Non-AC" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Bus - AC / Non-AC</h4>
+
+                        <p>Tk 1,200 / person</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>Road trip by bus from Dhaka.</p>
+                                <ul><li>AC bus has reclining seats</li><li>Non-AC is cheaper</li><li>20 kg baggage</li><li>Pickup from fixed point</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="transport" value="Bus - AC / Non-AC"> Select</label>
+
+                    </article>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/train.jpg" alt="Train - seat class" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Train - seat class</h4>
+
+                        <p>Tk 900 / person</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>Intercity train, comfortable and on time.</p>
+                                <ul><li>Choose shovan, snigdha or AC seat</li><li>Seat number on ticket</li><li>Baggage allowed as per rail rules</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="transport" value="Train - seat class"> Select</label>
+
+                    </article>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/air.jpg" alt="Air - economy" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Air - economy</h4>
+
+                        <p>Tk 6,500 / person</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>Fastest way to reach your destination.</p>
+                                <ul><li>One way economy ticket</li><li>20 kg baggage</li><li>Airport pickup not included</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="transport" value="Air - economy"> Select</label>
+
+                    </article>
+
+                    </div>
+                </section>
+
+                <section class="column" id="meals">
+                    <h3>Meals</h3>
+
+                    <div>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/breakfast.jpg" alt="Breakfast only" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Breakfast only</h4>
+
+                        <p>Tk 400 / day</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>Start your day with local breakfast.</p>
+                                <ul><li>Served every morning</li><li>Tea or coffee included</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="meal" value="Breakfast only"> Select</label>
+
+                    </article>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/half.jpg" alt="Half board" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Half board</h4>
+
+                        <p>Tk 1,000 / day</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>Breakfast and dinner every day.</p>
+                                <ul><li>Breakfast and dinner</li><li>Tea or coffee included</li><li>Lunch not included</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="meal" value="Half board"> Select</label>
+
+                    </article>
+
+                    <article class="card">
+
+                        <figure class="photo">
+                            <figcaption>Photo</figcaption>
+
+                            <img src="../images/full.jpg" alt="Full board" onerror="this.style.display='none'">
+                        </figure>
+
+                        <h4>Full board</h4>
+
+                        <p>Tk 1,600 / day</p>
+
+                        <details>
+                            <summary>details</summary>
+
+                            <div class="detail">
+                                <p>All three meals every day.</p>
+                                <ul><li>Breakfast, lunch and dinner</li><li>Tea or coffee included</li><li>Best value for long trips</li></ul>
+                            </div>
+                        </details>
+
+                        <label class="pick"><input type="radio" name="meal" value="Full board"> Select</label>
+
+                    </article>
+
+                    </div>
+                </section>
+
+            </div>
+
+
+            <!-- Selected items -->
+            <section class="summary">
+
+                <h3>Your selection</h3>
+
+                <p>Click Select on a card, then save your selection.</p>
+
+                <p class="error" id="selectionError"></p>
+
+                <button type="submit" class="btn">Save selection</button>
+                <button type="reset" class="btn btn-outline">Clear selection</button>
+
+            </section>
+
+        </form>
+
+    </main>
+
+
+    <script src="../js/services.js"></script>
+
+</body>
+
+</html>

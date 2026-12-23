@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Manager | Tour Packages</title>
+
+    <link rel="stylesheet" href="../css/package.css">
+</head>
+
+<body>
+
+
+    <!-- Top bar: logo, panel name and logout button -->
+    <header class="page-header">
+        <h2>Travel Manager</h2><span>Customer panel</span>
+        <button type="button" onclick="logout()">Logout</button>
+    </header>
+
+
+    <!-- Left side menu -->
+    <nav class="sidebar">
+
+        <p class="menu-title">MENU</p>
+        <a href="index.html">Home</a>
+        <a href="destination.html">Destinations</a>
+        <a href="package.html" class="active">Packages</a>
+        <a href="services.html">Services</a>
+
+        <div class="sub-menu">
+            <a href="services.html#hotels">Hotels</a>
+            <a href="services.html#transport">Transport</a>
+            <a href="services.html#meals">Meals</a>
+        </div>
+        <a href="my-profile.html">My profile</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- Back button -->
+        <div>
+            <button type="button" class="back-btn" onclick="goBack('destination.html')">&larr; Back</button>
+        </div>
+
+
+        <h2>Tour packages</h2>
+
+        <p id="countText" class="count">Showing 4 of 4 packages</p>
+
+
+        <!-- Filters: destination, price, duration and activities -->
+        <form class="filter-box" action="../php/package.php" method="get" id="filterForm" novalidate>
+
+            <div class="filter-item">
+                <label for="destination" class="filter-title">DESTINATION</label>
+
+                <select id="destination" name="destination">
+                    <option value="">All</option>
+                    <option value="Cox Bazar">Cox Bazar</option>
+                    <option value="Sajek">Sajek</option>
+                    <option value="Sylhet">Sylhet</option>
+                    <option value="Bandarban">Bandarban</option>
+                    <option value="Sundarbans">Sundarbans</option>
+                    <option value="Saint Martin">Saint Martin</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label for="price" class="filter-title">PRICE RANGE</label>
+
+                <select id="price" name="price">
+                    <option value="">Any</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <label for="duration" class="filter-title">DURATION</label>
+
+                <select id="duration" name="duration">
+                    <option value="">Any</option>
+                    <option value="2 days">2 days</option>
+                    <option value="3 days">3 days</option>
+                    <option value="4 days or more">4 days or more</option>
+                </select>
+            </div>
+
+            <div class="filter-item">
+                <span class="filter-title">ACTIVITIES</span>
+
+                <div class="activities">
+                    <label class="check"><input type="checkbox" name="activity[]" value="Riding">Riding</label>
+                    <label class="check"><input type="checkbox" name="activity[]" value="Bungee jumping">Bungee jumping</label>
+                    <label class="check"><input type="checkbox" name="activity[]" value="Paragliding">Paragliding</label>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-outline" onclick="window.location.href='package.html'">Clear filters</button>
+
+            <button type="submit" class="btn">Search</button>
+
+        </form>
+
+
+        <!-- Error message -->
+        <p id="message" class="message"></p>
+
+
+        <!-- Package cards (later PHP will print these from the database) -->
+        <section class="card-grid" id="cardGrid">
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Photo</figcaption>
+
+                    <img src="../images/beach1.jpg" alt="Beach weekend in Cox Bazar" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Beach weekend</h3>
+
+                <p>Cox Bazar | 3 days, hotel + meals</p>
+
+                <p>Tk 12,000 per person</p>
+
+                <div class="actions">
+                    <a href="package-details.html?id=1" class="btn btn-outline">Details</a>
+                    <a href="package-details.html?id=1" class="btn">Book now</a>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Photo</figcaption>
+
+                    <img src="../images/hill1.jpg" alt="Hill adventure in Sajek" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Hill adventure</h3>
+
+                <p>Sajek | 3 days, hotel + meals</p>
+
+                <p>Tk 15,000 per person</p>
+
+                <div class="actions">
+                    <a href="package-details.html?id=2" class="btn btn-outline">Details</a>
+                    <a href="package-details.html?id=2" class="btn">Book now</a>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Photo</figcaption>
+
+                    <img src="../images/tea1.jpg" alt="Tea garden trip in Sylhet" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Tea garden trip</h3>
+
+                <p>Sylhet | 2 days, hotel + meals</p>
+
+                <p>Tk 7,000 per person</p>
+
+                <div class="actions">
+                    <a href="package-details.html?id=3" class="btn btn-outline">Details</a>
+                    <a href="package-details.html?id=3" class="btn">Book now</a>
+                </div>
+
+            </article>
+
+            <article class="card">
+
+                <figure class="photo">
+                    <figcaption>Photo</figcaption>
+
+                    <img src="../images/island1.jpg" alt="Island escape in Saint Martin" onerror="this.style.display='none'">
+                </figure>
+
+                <h3>Island escape</h3>
+
+                <p>Saint Martin | 4 days, hotel + meals</p>
+
+                <p>Tk 22,000 per person</p>
+
+                <div class="actions">
+                    <a href="package-details.html?id=4" class="btn btn-outline">Details</a>
+                    <a href="package-details.html?id=4" class="btn">Book now</a>
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <script src="../js/package.js"></script>
+
+</body>
+
+</html>

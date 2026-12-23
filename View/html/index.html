@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Manager | Home</title>
+
+    <link rel="stylesheet" href="../css/Home.css">
+</head>
+
+<body>
+
+
+    <!-- Top bar: logo, panel name and logout button -->
+    <header class="page-header">
+        <h2>Travel Manager</h2><span>Customer panel</span>
+        <button type="button" onclick="logout()">Logout</button>
+    </header>
+
+
+    <!-- Left side menu -->
+    <nav class="sidebar">
+
+        <p class="menu-title">MENU</p>
+        <a href="index.html" class="active">Home</a>
+        <a href="destination.html">Destinations</a>
+        <a href="package.html">Packages</a>
+        <a href="services.html">Services</a>
+
+        <div class="sub-menu">
+            <a href="services.html#hotels">Hotels</a>
+            <a href="services.html#transport">Transport</a>
+            <a href="services.html#meals">Meals</a>
+        </div>
+        <a href="my-profile.html">My profile</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- Back button -->
+        <div>
+            <button type="button" class="back-btn" onclick="goBack('index.html')">&larr; Back</button>
+        </div>
+
+
+        <!-- Hero: heading, search box and main photo -->
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <h1>Plan your next trip in one place</h1>
+
+                <p>Hotel, transport, meals and activities in one package.</p>
+
+                <form action="../php/destination.php" method="get" id="searchForm" novalidate>
+
+                    <label for="searchText">Where to?</label>
+
+                    <div class="search-box">
+                        <input type="text" id="searchText" name="search" placeholder="Search destination">
+
+                        <button type="submit" class="btn">Search</button>
+                    </div>
+
+                    <p id="error" class="error"></p>
+
+                </form>
+
+            </div>
+
+            <figure class="photo hero-photo">
+
+                <figcaption>Hero photo</figcaption>
+
+                <img src="../images/hero.jpg" alt="A sunny beach with palm trees and a red umbrella" onerror="this.style.display='none'">
+
+            </figure>
+
+        </section>
+
+
+        <!-- Popular destinations -->
+        <section class="section">
+
+            <h3>Popular destinations</h3>
+
+            <div class="card-row">
+
+                <article class="card">
+
+                    <figure class="photo">
+                        <figcaption>Beach</figcaption>
+
+                        <img src="../images/cox-bazar.jpg" alt="Cox Bazar sea beach" onerror="this.style.display='none'">
+                    </figure>
+
+                    <h4>Cox Bazar</h4>
+
+                    <a href="destination.html?search=Cox%20Bazar" class="btn">Explore</a>
+
+                </article>
+
+                <article class="card">
+
+                    <figure class="photo">
+                        <figcaption>Hills</figcaption>
+
+                        <img src="../images/sajek.jpg" alt="Sajek hills above the clouds" onerror="this.style.display='none'">
+                    </figure>
+
+                    <h4>Sajek</h4>
+
+                    <a href="destination.html?search=Sajek" class="btn">Explore</a>
+
+                </article>
+
+                <article class="card">
+
+                    <figure class="photo">
+                        <figcaption>Tea garden</figcaption>
+
+                        <img src="../images/sylhet.jpg" alt="Green tea gardens of Sylhet" onerror="this.style.display='none'">
+                    </figure>
+
+                    <h4>Sylhet</h4>
+
+                    <a href="destination.html?search=Sylhet" class="btn">Explore</a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Special offers -->
+        <section class="section">
+
+            <h3>Special offers</h3>
+
+            <div class="offer-row">
+
+                <article class="card">
+
+                    <figure class="photo">
+                        <figcaption>Cox Bazar</figcaption>
+
+                        <img src="../images/cox-bazar.jpg" alt="Cox Bazar beach for the beach weekend offer" onerror="this.style.display='none'">
+                    </figure>
+
+                    <h4>Beach Weekend - 10% off</h4>
+
+                    <p>3 days trip with hotel and meals at a special price.</p>
+
+                    <a href="package-details.html?id=1" class="btn">Book now</a>
+
+                </article>
+
+                <article class="card">
+
+                    <figure class="photo">
+                        <figcaption>Sajek</figcaption>
+
+                        <img src="../images/sajek.jpg" alt="Sajek hills for the hill adventure offer" onerror="this.style.display='none'">
+                    </figure>
+
+                    <h4>Hill Adventure - 15% off</h4>
+
+                    <p>Enjoy the hills with riding and paragliding.</p>
+
+                    <a href="package-details.html?id=2" class="btn">Book now</a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- About and contact -->
+        <footer class="contact-box">
+
+            <h3>About and contact</h3>
+
+            <p>About: Travel Manager helps you plan trips easily.</p>
+
+            <p>Contact: info@travelmanager.com | 01700000000</p>
+
+            <p class="links">
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">YouTube</a>
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <script src="../js/Home.js"></script>
+
+</body>
+
+</html>
