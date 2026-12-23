@@ -1,0 +1,206 @@
+:root {
+    --primary: #087f75;
+    --primary-dark: #066b63;
+    --text: #1f2937;
+    --border: #cbd5d1;
+    --background: #f5f7f5;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--background);
+}
+.page {
+    min-height: 100vh;
+}
+.topbar {
+    height: 66px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+}
+.topbar h2 {
+    color: var(--primary);
+    margin: 0;
+    font-size: 22px;
+}
+.admin-text {
+    margin-left: 35px;
+    font-size: 14px;
+}
+.logout {
+    margin-left: auto;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    padding: 11px 21px;
+    border-radius: 13px;
+    font-weight: bold;
+    font-size: 14px;
+}
+.logout:hover {
+    background: var(--primary-dark);
+}
+.sidebar {
+    width: 200px;
+    background: white;
+    border-right: 1px solid var(--border);
+    position: absolute;
+    top: 66px;
+    bottom: 0;
+    padding: 12px;
+}
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #37413e;
+    padding: 12px 14px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+.sidebar a:hover {
+    background: #edf5f3;
+}
+.sidebar a.active {
+    background: #ddf1ee;
+    color: var(--primary);
+    font-weight: bold;
+}
+.main-content {
+    margin-left: 200px;
+    padding: 20px 22px;
+}
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+.content-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 20px 22px 22px;
+}
+.content-box h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #202b28;
+}
+.subtitle {
+    margin: 5px 0 13px;
+    font-size: 13px;
+    color: #64716d;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 14px 0 16px;
+}
+.user-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #ddf1ee;
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+.user-info strong {
+    display: block;
+    font-size: 14px;
+}
+.admin-badge {
+    display: inline-block;
+    background: #ddf1ee;
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 3px;
+}
+.form-group {
+    margin-bottom: 12px;
+}
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+}
+input:focus {
+    border-color: var(--primary);
+}
+input::placeholder {
+    color: #929f9b;
+}
+input[readonly] {
+    background: #f0f3f1;
+    color: #59645f;
+}
+.save-button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 24px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.save-button:hover {
+    background: var(--primary-dark);
+}
+.error {
+    color: red;
+    font-size: 13px;
+    margin: 5px 0 12px;
+}
+@media (max-width: 850px) {
+    .profile-container {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+    .topbar {
+        padding: 0 12px;
+    }
+    .topbar h2 {
+        font-size: 18px;
+    }
+    .admin-text {
+        margin-left: 12px;
+    }
+}
