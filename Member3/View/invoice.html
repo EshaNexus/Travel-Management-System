@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invoice</title>
+    <link rel="stylesheet" href="invoice.css">
+</head>
+<body>
+<nav>
+    <b>Travel Manager</b>
+    <a href="index.html">Home</a><a href="customer-dashboard.html">My bookings</a><a class="btn" href="customer-dashboard.html">Account</a>
+</nav>
+<div class="card invoice">
+    <h2 id="heading">Booking confirmed</h2>
+    <p id="info"></p>
+    <table id="items"></table>
+    <div class="total" id="total"></div>
+    <p id="method"></p>
+    <div class="actions">
+        <button type="button" onclick="window.print()">Download / print</button>
+        <a class="btn" href="customer-dashboard.html">Go to my bookings</a>
+    </div>
+</div>
+<script src="../Controller/ajax/invoice.js"></script>
+<script src="../Controller/offline.js"></script>
+<script src="../Controller/invoice.js"></script>
+</body>
+</html>

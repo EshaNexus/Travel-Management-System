@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payment</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+<nav>
+    <b>Travel Manager</b>
+    <a href="index.html">Home</a><a href="packages.html">Packages</a><a class="btn" href="customer-dashboard.html">Account</a>
+</nav>
+<main>
+<form id="form">
+    <h2>Payment</h2>
+    <div class="methods">
+        <label class="card">bKash<span><input type="radio" name="method" value="bKash">select</span></label>
+        <label class="card">Card<span><input type="radio" name="method" value="Card" checked>select</span></label>
+        <label class="card">Cash<span><input type="radio" name="method" value="Cash">select</span></label>
+    </div>
+    <div id="Card">
+        <label>Card holder <input name="holder" placeholder="Name"></label>
+        <label>Card number <input name="card" placeholder="0000 0000 0000 0000" maxlength="19"></label>
+        <div class="two">
+            <label>Expiry <input name="expiry" placeholder="MM / YY" maxlength="7"></label>
+            <label>CVV <input type="password" name="cvv" placeholder="***" maxlength="3"></label>
+        </div>
+    </div>
+    <div id="bKash" hidden>
+        <p>Send money to bKash: <b>01XXXXXXXXX</b> (demo)</p>
+        <label>Your bKash number <input name="bkash"></label>
+        <label>Transaction ID <input name="trx"></label>
+    </div>
+    <div id="Cash" hidden><p>Pay in cash at our office. Status stays Pending.</p></div>
+    <p id="msg" class="error"></p>
+</form>
+<aside>
+    <div class="card"><h3>Order</h3><div id="order"></div></div>
+    <button id="pay" type="button">Pay now</button>
+</aside>
+</main>
+<script src="../Controller/ajax/payment.js"></script>
+<script src="../Controller/offline.js"></script>
+<script src="../Controller/payment.js"></script>
+</body>
+</html>
