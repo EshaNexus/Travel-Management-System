@@ -1,4 +1,4 @@
-<?php require __DIR__ . "/../Model/register.php"; ?>
+<?php require __DIR__ . "/../Model/member3_register.php"; ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
