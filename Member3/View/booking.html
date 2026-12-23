@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Booking</title>
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+<nav>
+    <b>Travel Manager</b>
+    <a href="index.html">Home</a><a href="packages.html">Packages</a><a class="btn" href="customer-dashboard.html">Account</a>
+</nav>
+<main>
+<form id="form">
+    <h2 id="title">Book</h2>
+    <input type="hidden" name="id">
+    <div class="two">
+        <label>Travel date <input type="date" name="date" aria-label="Travel date"></label>
+        <label>Travelers <input type="number" name="travelers" min="1" max="20" value="1"></label>
+    </div>
+    <label>Hotel and room <select name="room" id="room"><option value="">Choose room</option></select></label>
+    <label>Meal plan <select name="meal" id="meal"><option value="">Choose meal</option></select></label>
+    <label>Transport <select name="transport" id="transport"><option value="">Bus / train / air</option></select></label>
+    <div class="extras"><span>Extras:</span>
+        <label><input type="checkbox" name="extras[]" value="Riding"> Riding</label>
+        <label><input type="checkbox" name="extras[]" value="Bungee"> Bungee</label>
+        <label><input type="checkbox" name="extras[]" value="Paragliding"> Paragliding</label>
+    </div>
+    <p id="msg" class="error"></p>
+</form>
+<aside>
+    <div class="card"><h3>Price summary</h3><table id="summary"></table></div>
+    <button id="next" type="button">Continue to payment</button>
+</aside>
+</main>
+<script src="../Controller/ajax/booking.js"></script>
+<script src="../Controller/offline.js"></script>
+<script src="../Controller/booking.js"></script>
+</body>
+</html>
