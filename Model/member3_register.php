@@ -1,6 +1,6 @@
 <?php
 session_start();
-require __DIR__ . "/db.php";
+require __DIR__ . "/member3_db.php";
 
 function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");

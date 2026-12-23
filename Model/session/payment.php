@@ -18,6 +18,6 @@ if (!isset($_SESSION["user"]) ||
 $_SESSION["login_time"] = time();
 
 // Database connection and current username
-require __DIR__ . "/../db.php";
+require __DIR__ . "/../member3_db.php";
 $user = $_SESSION["user"];
 ?>

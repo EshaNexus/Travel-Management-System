@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . "/db.php";
+require __DIR__ . "/member3_db.php";
 
 // Create users table
 $userTable = "CREATE TABLE IF NOT EXISTS users (
