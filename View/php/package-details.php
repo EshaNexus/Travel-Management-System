@@ -2,9 +2,9 @@
 session_start();
 require "../../Model/db.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
+$timeout = 1800; 
 
-// Guard: only a logged in customer can open this page
+
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     header("Location: signin.php");
     exit;
@@ -23,20 +23,19 @@ function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-// Extra activity prices (per person)
+
 $extraPrices = ["Riding" => 1000, "Bungee jumping" => 2500, "Paragliding" => 3000];
 
 $errors = [];
 $extras = [];
 
-// 1. read the package id: from the form (POST) or from the link (GET)
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $id = trim($_POST["id"] ?? "");
 } else {
     $id = trim($_GET["id"] ?? "");
 }
 
-// 2. the id must be a whole number, 1 or more
 $options = ["options" => ["min_range" => 1]];
 $package = null;
 
@@ -53,7 +52,6 @@ if ($package) {
     $photos = explode(",", $package["images"]);
     $packageActivities = explode(",", $package["activities"]);
 
-    // itinerary of this package, one array per day
     $days = [];
     $stmt = $conn->prepare("SELECT day_no, day_title, time_text, title, note FROM itinerary WHERE package_id = ? ORDER BY day_no, time_text");
     $stmt->bind_param("i", $package["id"]);
@@ -64,12 +62,10 @@ if ($package) {
         $days[$row["day_no"]]["items"][] = $row;
     }
 
-    // 3. the booking form was submitted
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $extras = $_POST["extras"] ?? [];
 
-        // whitelist: every extra must be an activity of this package
         if (!is_array($extras)) {
             $errors["extras"] = "Please choose valid extra activities only.";
             $extras = [];
@@ -81,7 +77,6 @@ if ($package) {
             }
         }
 
-        // 4. no errors: keep the chosen package in the session (like a cart)
         if (empty($errors)) {
             $_SESSION["trip"] = [
                 "package_id" => $package["id"],
@@ -110,14 +105,12 @@ if ($package) {
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
     <header class="page-header">
         <h2>Travel Manager</h2><span>Customer panel</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
     <nav class="sidebar">
 
         <p class="menu-title">MENU</p>
@@ -139,19 +132,16 @@ if ($package) {
 
     <main>
 
-        <!-- Back button -->
         <div>
             <button type="button" class="back-btn" onclick="goBack('package.php')">&larr; Back</button>
         </div>
 
         <?php if (!$package): ?>
 
-        <!-- Wrong or missing id -->
         <p class="error">Package is not valid. Please go back and <a href="package.php">choose a package</a>.</p>
 
         <?php else: ?>
 
-        <!-- Left side: photo gallery and itinerary -->
         <section class="left">
 
             <figure class="gallery">
@@ -161,7 +151,6 @@ if ($package) {
 
             <p class="caption"><?php echo e($package["name"]); ?> view</p>
 
-            <!-- Small photos -->
             <div class="thumbs">
                 <?php foreach ($photos as $i => $photo): ?>
                 <div class="thumb">
@@ -196,10 +185,8 @@ if ($package) {
 
             </div>
 
-        <!-- The two columns must stay side by side without a space between them -->
         </section><aside class="right">
 
-            <!-- Right side: package information, included items, extra activities and booking -->
             <h2><?php echo e($package["name"]); ?></h2>
 
             <p class="meta"><?php echo e($package["days"]); ?> days, <?php echo e($package["days"] - 1); ?> nights &nbsp;|&nbsp; Tk <?php echo number_format($package["price"]); ?> per person</p>

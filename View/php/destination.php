@@ -2,9 +2,9 @@
 session_start();
 require "../../Model/db.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
+$timeout = 1800; 
 
-// Guard: only a logged in customer can open this page
+
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     header("Location: signin.php");
     exit;
@@ -25,12 +25,10 @@ function e($value) {
 
 $allowedTypes = ["All", "Beach", "Hills", "Tea garden", "Forest", "Island"];
 
-// Search uses GET (it can be bookmarked)
 $search = trim($_GET["search"] ?? "");
 $type = $_GET["type"] ?? "All";
 $errors = [];
 
-// 1. validate the search text and the type
 if ($search !== "" && strlen($search) < 2) {
     $errors["search"] = "Destination name must be at least 2 letters.";
 } elseif ($search !== "" && !preg_match("/^[a-zA-Z ]+$/", $search)) {
@@ -41,7 +39,6 @@ if (!in_array($type, $allowedTypes, true)) {
     $errors["type"] = "Please choose a valid destination type.";
 }
 
-// 2. no errors: search in the database, otherwise show all destinations
 if (empty($errors)) {
     $like = "%" . $search . "%";
     $stmt = $conn->prepare("SELECT name, type, description, image FROM destinations WHERE name LIKE ? AND (type = ? OR ? = 'All') ORDER BY id");
@@ -74,14 +71,12 @@ while ($row = $result->fetch_assoc()) {
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
     <header class="page-header">
         <h2>Travel Manager</h2><span>Customer panel</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
     <nav class="sidebar">
 
         <p class="menu-title">MENU</p>
@@ -103,7 +98,6 @@ while ($row = $result->fetch_assoc()) {
 
     <main>
 
-        <!-- Back button -->
         <div>
             <button type="button" class="back-btn" onclick="goBack('index.php')">&larr; Back</button>
         </div>
@@ -111,7 +105,6 @@ while ($row = $result->fetch_assoc()) {
         <h2>Destinations</h2>
 
 
-        <!-- Search box and type filter (sticky: the old values stay in the form) -->
         <form class="filter-box" action="destination.php" method="get" id="searchForm" novalidate>
 
             <div class="filter-item">
@@ -133,11 +126,9 @@ while ($row = $result->fetch_assoc()) {
         </form>
 
 
-        <!-- Error message -->
         <p id="message" class="error"><?php echo e($errors["search"] ?? ($errors["type"] ?? "")); ?></p>
 
 
-        <!-- Destination cards (printed from the database) -->
         <section class="card-row" id="cardRow">
 
             <?php if (count($destinations) == 0): ?>

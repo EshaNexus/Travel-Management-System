@@ -2,9 +2,9 @@
 session_start();
 require "../../Model/db.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
+$timeout = 1800; 
 
-// Guard: only a logged in customer can open this page
+
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     header("Location: signin.php");
     exit;
@@ -23,7 +23,6 @@ function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-// Allowed values (whitelist)
 $allowedDestinations = [];
 $result = $conn->query("SELECT name FROM destinations ORDER BY id");
 while ($row = $result->fetch_assoc()) {
@@ -33,14 +32,12 @@ $allowedPrices = ["Low", "Medium", "High"];
 $allowedDurations = ["2 days", "3 days", "4 days or more"];
 $allowedActivities = ["Riding", "Bungee jumping", "Paragliding"];
 
-// 1. read the filters (GET, so the search can be bookmarked)
 $destination = $_GET["destination"] ?? "";
 $price = $_GET["price"] ?? "";
 $duration = $_GET["duration"] ?? "";
 $activities = $_GET["activity"] ?? [];
 $errors = [];
 
-// 2. validate the filters
 if ($destination !== "" && !in_array($destination, $allowedDestinations, true)) {
     $errors["destination"] = "Please choose a valid destination.";
 }
@@ -64,14 +61,12 @@ if (!is_array($activities)) {
     }
 }
 
-// 3. read all packages from the database
 $allPackages = [];
 $result = $conn->query("SELECT id, name, destination, days, price, activities, images FROM packages ORDER BY id");
 while ($row = $result->fetch_assoc()) {
     $allPackages[] = $row;
 }
 
-// 4. keep only the packages that match the filters (only when there is no error)
 $packages = [];
 foreach ($allPackages as $p) {
 
@@ -104,7 +99,6 @@ foreach ($allPackages as $p) {
         continue;
     }
 
-    // every ticked activity must be in the package
     $packageActivities = explode(",", $p["activities"]);
     $hasAll = true;
     foreach ($activities as $a) {
@@ -140,14 +134,12 @@ if (!empty($errors)) {
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
     <header class="page-header">
         <h2>Travel Manager</h2><span>Customer panel</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
     <nav class="sidebar">
 
         <p class="menu-title">MENU</p>
@@ -169,7 +161,6 @@ if (!empty($errors)) {
 
     <main>
 
-        <!-- Back button -->
         <div>
             <button type="button" class="back-btn" onclick="goBack('destination.php')">&larr; Back</button>
         </div>
@@ -179,7 +170,6 @@ if (!empty($errors)) {
         <p id="countText" class="count">Showing <?php echo count($packages); ?> of <?php echo count($allPackages); ?> packages</p>
 
 
-        <!-- Filters: destination, price, duration and activities (sticky form) -->
         <form class="filter-box" action="package.php" method="get" id="filterForm" novalidate>
 
             <div class="filter-item">
@@ -228,11 +218,9 @@ if (!empty($errors)) {
         </form>
 
 
-        <!-- Error message -->
         <p id="message" class="message error"><?php echo e($errorText); ?></p>
 
 
-        <!-- Package cards (printed from the database) -->
         <section class="card-grid" id="cardGrid">
 
             <?php if (count($packages) == 0): ?>

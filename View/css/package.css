@@ -1,6 +1,4 @@
-/* Packages page - Travel Manager */
 
-/* ---------- Reset ---------- */
 * {
     box-sizing: border-box;
 }
@@ -22,7 +20,7 @@ button, input, select {
     font-size: 14px;
 }
 
-/* ---------- Header ---------- */
+
 header {
     position: sticky;
     top: 0;
@@ -66,7 +64,7 @@ header button:hover {
     background: #0b5a53;
 }
 
-/* ---------- Sidebar menu ---------- */
+
 .sidebar {
     position: fixed;
     top: 64px;
@@ -120,7 +118,7 @@ header button:hover {
     font-size: 13px;
 }
 
-/* ---------- Main area ---------- */
+
 main {
     margin-left: 240px;
     padding: 24px 32px 40px 32px;
@@ -130,7 +128,7 @@ main h2 {
     font-size: 24px;
 }
 
-/* ---------- Buttons ---------- */
+
 .btn {
     display: inline-block;
     padding: 13px 16px;
@@ -179,7 +177,6 @@ main h2 {
     background: #ddf1ee;
 }
 
-/* ---------- Photo box ---------- */
 .photo {
     position: relative;
     border-radius: 8px;
@@ -207,7 +204,7 @@ main h2 {
     height: 100%;
 }
 
-/* ---------- Checkbox row ---------- */
+
 .check {
     display: block;
     padding-top: 10px;
@@ -230,7 +227,7 @@ main h2 {
     color: #4a5754;
 }
 
-/* ---------- Filter bar ---------- */
+
 .filter-box {
     display: grid;
     grid-template-columns: 170px 170px 170px 1fr;
@@ -276,7 +273,7 @@ main h2 {
     padding: 0;
 }
 
-/* ---------- Cards ---------- */
+
 .card-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -317,7 +314,7 @@ main h2 {
     color: #4a5754;
 }
 
-/* ---------- Mobile and tablet ---------- */
+
 @media (max-width: 900px) {
     header {
         padding: 20px 16px 0 16px;
@@ -370,7 +367,7 @@ main h2 {
     }
 }
 
-/* ---------- Small phones (360px and below) ---------- */
+
 @media (max-width: 360px) {
     header h2 {
         font-size: 18px;
@@ -386,7 +383,7 @@ main h2 {
 }
 
 
-/* ---------- PHP messages ---------- */
+
 .error {
     color: #b42318;
 }

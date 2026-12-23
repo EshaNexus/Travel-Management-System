@@ -5,22 +5,22 @@ function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-// keep the name for the goodbye message, then end the session
+
 $name = $_SESSION["user_name"] ?? "";
 
 session_unset();
 session_destroy();
 
-// "Forget my email" link: delete the Remember Me cookie too
+
 $forgotten = isset($_GET["forget"]);
 if ($forgotten) {
     setcookie("remember_email", "", time() - 3600, "/");
 }
 
-// show the note only when an email is remembered on this device
+
 $remembered = isset($_COOKIE["remember_email"]) && !$forgotten;
 
-// the page must not be kept in the browser cache after logout
+
 header("Cache-Control: no-store");
 ?>
 <!DOCTYPE html>

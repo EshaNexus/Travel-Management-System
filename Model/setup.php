@@ -1,31 +1,29 @@
 <?php
-// Run this file ONE time: http://localhost/Travel_Management_PHP/php/setup.php
-// It creates the database, the tables and the sample data.
+
 
 $host = "localhost";
 $user = "root";
 $password = "";
 $dbName = "travel_db";
 
-// Connect to MySQL
+
 $conn = mysqli_connect($host, $user, $password);
 
-// Check connection
+
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
 
-// Create database if it doesn't exist
+
 $sql = "CREATE DATABASE IF NOT EXISTS $dbName";
 if ($conn->query($sql) !== TRUE) {
     die("Error creating database: " . $conn->error);
 }
 
-// Select the database
+
 mysqli_select_db($conn, $dbName);
 
 
-//CREATE users TABLE
 
 $userTable = "CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -43,7 +41,7 @@ if ($conn->query($userTable) !== TRUE) {
 }
 
 
-//CREATE destinations TABLE
+
 
 $destinationTable = "CREATE TABLE IF NOT EXISTS destinations (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -58,7 +56,7 @@ if ($conn->query($destinationTable) !== TRUE) {
 }
 
 
-//CREATE packages TABLE
+
 
 $packageTable = "CREATE TABLE IF NOT EXISTS packages (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -79,7 +77,6 @@ if ($conn->query($packageTable) !== TRUE) {
 }
 
 
-//CREATE itinerary TABLE (one row = one activity of one day)
 
 $itineraryTable = "CREATE TABLE IF NOT EXISTS itinerary (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -97,7 +94,7 @@ if ($conn->query($itineraryTable) !== TRUE) {
 }
 
 
-//CREATE services TABLE (hotels, transport and meals)
+
 
 $serviceTable = "CREATE TABLE IF NOT EXISTS services (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -115,7 +112,6 @@ if ($conn->query($serviceTable) !== TRUE) {
 }
 
 
-//INSERT DATA INTO users (passwords are saved as a hash)
 
 $insertUsers = "INSERT IGNORE INTO users
 (full_name, email, phone, city, role, password)
@@ -128,7 +124,6 @@ VALUES
 $conn->query($insertUsers);
 
 
-//INSERT DATA INTO destinations
 
 $insertDestinations = "INSERT IGNORE INTO destinations
 (name, type, description, image)
@@ -144,7 +139,7 @@ VALUES
 $conn->query($insertDestinations);
 
 
-//INSERT DATA INTO packages
+
 
 $insertPackages = "INSERT IGNORE INTO packages
 (name, destination, days, price, max_people, hotel, meals, transport, activities, images)
@@ -158,7 +153,7 @@ VALUES
 $conn->query($insertPackages);
 
 
-//INSERT DATA INTO itinerary
+
 
 $insertItinerary = "INSERT IGNORE INTO itinerary
 (package_id, day_no, day_title, time_text, title, note)
@@ -190,7 +185,7 @@ VALUES
 $conn->query($insertItinerary);
 
 
-//INSERT DATA INTO services
+
 
 $insertServices = "INSERT IGNORE INTO services
 (category, name, price, price_unit, description, features, image)

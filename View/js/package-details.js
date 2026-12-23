@@ -1,6 +1,5 @@
 var bookingForm = document.getElementById("bookingForm");
 
-// The form is not on the page when the package id is wrong
 if (bookingForm != null) {
 
     bookingForm.onsubmit = function() {
@@ -39,7 +38,6 @@ if (bookingForm != null) {
 
 }
 
-// The price line changes when an extra activity is ticked (AJAX)
 var extraBoxes = document.getElementsByName("extras[]");
 
 for (var k = 0; k < extraBoxes.length; k++) {
@@ -52,7 +50,6 @@ for (var k = 0; k < extraBoxes.length; k++) {
 
 }
 
-// AJAX: ask price_json.php for the price, then change the price line
 function showPrice() {
 
     var packageId = document.getElementById("packageId").value;
@@ -63,7 +60,6 @@ function showPrice() {
 
     var totalText = document.getElementById("totalText");
 
-    // the chosen extras are sent in the address (GET)
     var url = "../../Controller/price_json.php?id=" + encodeURIComponent(packageId);
 
     for (var i = 0; i < boxes.length; i++) {
@@ -82,7 +78,6 @@ function showPrice() {
 
         if (this.readyState == 4 && this.status == 200) {
 
-            // turn the JSON text into a JavaScript object
             var data = JSON.parse(this.responseText);
 
             if (data.error) {

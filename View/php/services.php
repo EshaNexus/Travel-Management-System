@@ -2,9 +2,9 @@
 session_start();
 require "../../Model/db.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
+$timeout = 1800; 
 
-// Guard: only a logged in customer can open this page
+
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     header("Location: signin.php");
     exit;
@@ -26,7 +26,7 @@ function e($value) {
 $errors = [];
 $success = "";
 
-// Names of all services of one category (used as the whitelist)
+
 function serviceNames($conn, $category) {
     $names = [];
     $stmt = $conn->prepare("SELECT name FROM services WHERE category = ?");
@@ -39,13 +39,13 @@ function serviceNames($conn, $category) {
     return $names;
 }
 
-// Message after a package was added on the package details page
+
 if (isset($_GET["added"]) && isset($_SESSION["trip"])) {
     $success = $_SESSION["trip"]["package_name"] . " is added to your trip. Now choose a hotel, transport and meal.";
 }
 
 
-// ---------- 1. Search (GET) ----------
+
 $search = trim($_GET["search"] ?? "");
 
 if ($search !== "" && strlen($search) < 2) {
@@ -55,7 +55,6 @@ if ($search !== "" && strlen($search) < 2) {
 }
 
 
-// ---------- 2. Save selection (POST) ----------
 $hotel = $_SESSION["selection"]["hotel"] ?? "";
 $transport = $_SESSION["selection"]["transport"] ?? "";
 $meal = $_SESSION["selection"]["meal"] ?? "";
@@ -82,7 +81,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $errors["selection"] = "Please select a valid meal plan.";
     }
 
-    // no errors: keep the selection in the session (like a cart)
     if (empty($errors)) {
         $_SESSION["selection"] = [
             "hotel" => $hotel,
@@ -99,7 +97,6 @@ if (isset($_GET["saved"])) {
 }
 
 
-// ---------- 3. Read the service cards from the database ----------
 if ($search !== "" && empty($errors["search"])) {
     $like = "%" . $search . "%";
     $stmt = $conn->prepare("SELECT * FROM services WHERE name LIKE ? OR description LIKE ? ORDER BY id");
@@ -116,7 +113,6 @@ while ($row = $result->fetch_assoc()) {
     $cards[$row["category"]][] = $row;
 }
 
-// column title, section id and the chosen value for each category
 $columns = [
     "hotel" => ["title" => "Hotels and rooms", "id" => "hotels", "chosen" => $hotel],
     "transport" => ["title" => "Transport", "id" => "transport", "chosen" => $transport],
@@ -139,14 +135,12 @@ $columns = [
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
     <header class="page-header">
         <h2>Travel Manager</h2><span>Customer panel</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
     <nav class="sidebar">
 
         <p class="menu-title">MENU</p>
@@ -168,7 +162,6 @@ $columns = [
 
     <main>
 
-        <!-- Back button -->
         <div>
             <button type="button" class="back-btn" onclick="goBack('package.php')">&larr; Back</button>
         </div>
@@ -182,7 +175,6 @@ $columns = [
         <?php endif; ?>
 
 
-        <!-- Search box (the input and the button must stay side by side without a space) -->
         <form action="services.php" method="get" id="searchForm" novalidate>
             <div class="search-row">
                 <input type="text" id="searchBox" name="search" value="<?php echo e($search); ?>" placeholder="Search hotels, transport or meals"><button type="submit" class="btn">Search</button>
@@ -191,7 +183,6 @@ $columns = [
         </form>
 
 
-        <!-- Select one hotel, transport and meal (cards are printed from the database) -->
         <form action="services.php" method="post" id="servicesForm" novalidate>
 
             <div class="services-row">
@@ -244,7 +235,6 @@ $columns = [
             </div>
 
 
-            <!-- Selected items (kept in the session) -->
             <section class="summary">
 
                 <h3>Your selection</h3>

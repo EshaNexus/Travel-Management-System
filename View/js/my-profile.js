@@ -70,7 +70,6 @@ document.getElementById("profileForm").onsubmit = function() {
 
 };
 
-// AJAX: when the email box is changed, ask email_json.php if the email is free
 document.getElementById("email").onchange = function() {
 
     var email = this.value.trim();
@@ -91,7 +90,6 @@ document.getElementById("email").onchange = function() {
 
         if (this.readyState == 4 && this.status == 200) {
 
-            // turn the JSON text into a JavaScript object
             var data = JSON.parse(this.responseText);
 
             if (data.error) {

@@ -3,9 +3,8 @@ session_start();
 require "../../Model/db.php";
 require "../../Model/User.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
+$timeout = 1800; 
 
-// Guard: only a logged in customer can open this page
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     header("Location: signin.php");
     exit;
@@ -29,7 +28,6 @@ $errors = [];
 $profileSuccess = "";
 $passwordSuccess = "";
 
-// Read the logged in user from the database
 $stmt = $conn->prepare("SELECT id, full_name, phone, email, role, password FROM users WHERE id = ?");
 $stmt->bind_param("i", $userId);
 $stmt->execute();
@@ -43,7 +41,6 @@ if (!$row) {
 
 $user = new User($row["id"], $row["full_name"], $row["phone"], $row["email"], $row["role"]);
 
-// default values, so the form can print them on the first load
 $name = $user->getName();
 $phone = $user->getPhone();
 $email = $user->getEmail();
@@ -58,15 +55,12 @@ if (isset($_GET["password"])) {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // ---------- Form 1: profile ----------
     if (isset($_POST["saveProfile"])) {
 
-        // 1. read the input
         $name = trim($_POST["name"] ?? "");
         $phone = trim($_POST["phone"] ?? "");
         $email = trim($_POST["email"] ?? "");
 
-        // 2. validate every field
         if ($name === "") {
             $errors["name"] = "Please enter your name.";
         } elseif (strlen($name) < 3 || strlen($name) > 50) {
@@ -86,7 +80,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors["email"] = "Email is not valid (example: name@gmail.com).";
         } else {
-            // the email must not belong to another user
             $email = strtolower($email);
             $stmt = $conn->prepare("SELECT id FROM users WHERE email = ? AND id != ?");
             $stmt->bind_param("si", $email, $userId);
@@ -97,7 +90,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
 
-        // 3. no errors: keep the valid data in a User object and save it
         if (empty($errors)) {
             $user = new User($userId, $name, $phone, $email, $row["role"]);
 
@@ -118,10 +110,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
 
-    // ---------- Form 2: change password ----------
     if (isset($_POST["savePassword"])) {
 
-        // do not trim passwords
         $currentPassword = $_POST["current-password"] ?? "";
         $newPassword = $_POST["new-password"] ?? "";
         $confirmPassword = $_POST["confirm-password"] ?? "";
@@ -154,7 +144,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $errors["confirm"] = "Passwords do not match.";
         }
 
-        // no errors: save the new password as a hash
         if (empty($errors)) {
             $hash = password_hash($newPassword, PASSWORD_DEFAULT);
 
@@ -184,14 +173,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
     <header class="page-header">
         <h2>Travel Manager</h2><span>Customer panel</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
     <nav class="sidebar">
 
         <p class="menu-title">MENU</p>
@@ -213,20 +200,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <main>
 
-        <!-- Back button -->
         <div>
             <button type="button" class="back-btn" onclick="goBack('index.php')">&larr; Back</button>
         </div>
 
 
-        <!-- Profile card (the two cards must stay side by side without a space between them) -->
         <section class="card">
 
             <h3>Profile</h3>
 
             <p class="sub">Your personal details</p>
 
-            <!-- Avatar (first letters of the name), name and role badge -->
             <div class="profile-top">
                 <div class="avatar" id="avatar"><?php echo e($user->getInitials()); ?></div>
                 <div class="who">
@@ -274,7 +258,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <p class="sub">Use at least 8 characters.</p>
 
-            <!-- Change password card: current, new and confirm password (never printed back) -->
             <form action="my-profile.php" method="post" id="passwordForm" novalidate>
 
                 <fieldset class="form-section">

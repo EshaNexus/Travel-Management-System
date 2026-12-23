@@ -14,14 +14,14 @@
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
+   
     <header class="page-header">
         <h2>Travel Manager</h2><span>My account</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
+   
     <nav class="sidebar">
         <a href="index.html">Home</a>
         <a href="destination.html">Destinations</a>
@@ -33,20 +33,18 @@
 
     <main>
 
-        <!-- Back button -->
+        
         <div>
             <button type="button" class="back-btn" onclick="goBack('index.html')">&larr; Back</button>
         </div>
 
 
-        <!-- Profile card (the two cards must stay side by side without a space between them) -->
         <section class="card">
 
             <h3>Profile</h3>
 
             <p class="sub">Your personal details</p>
 
-            <!-- Avatar (first letters of the name), name and role badge -->
             <div class="profile-top">
 
                 <div class="avatar" id="avatar">AK</div>
@@ -96,7 +94,6 @@
 
             <p class="sub">Use at least 8 characters.</p>
 
-            <!-- Change password card: current, new and confirm password -->
             <form action="../php/my-profile.php" method="post" id="passwordForm" novalidate>
 
                 <fieldset class="form-section">

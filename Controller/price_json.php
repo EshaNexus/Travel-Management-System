@@ -1,15 +1,14 @@
 <?php
-header("Content-Type: application/json");   // tell the browser: this is JSON
+header("Content-Type: application/json");   
 session_start();
 require "../Model/db.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
-
+$timeout = 1800; 
 function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-// Guard: only a logged in customer can get the data
+
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     echo json_encode(array("error" => "Please sign in again."));
     exit;
@@ -20,13 +19,13 @@ if (time() - $_SESSION["login_time"] > $timeout) {
     exit;
 }
 
-// Extra activity prices (per person), same as package-details.php
+
 $extraPrices = ["Riding" => 1000, "Bungee jumping" => 2500, "Paragliding" => 3000];
 
 $id = (int) ($_GET["id"] ?? 0);
 $extras = $_GET["extra"] ?? [];
 
-// 1. find the package
+
 $stmt = $conn->prepare("SELECT name, price, activities FROM packages WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
@@ -37,7 +36,6 @@ if (!$package) {
     exit;
 }
 
-// 2. every extra must be an activity of this package
 if (!is_array($extras)) {
     echo json_encode(array("error" => "Please choose valid extra activities only."));
     exit;
@@ -54,7 +52,6 @@ foreach ($extras as $x) {
     $extraTotal = $extraTotal + $extraPrices[$x];
 }
 
-// 3. total price per person
 $total = $package["price"] + $extraTotal;
 
 echo json_encode(array(
@@ -65,4 +62,4 @@ echo json_encode(array(
     "base_text" => number_format($package["price"]),
     "extras_text" => number_format($extraTotal),
     "total_text" => number_format($total)
-));   // PHP array -> JSON text
+));   

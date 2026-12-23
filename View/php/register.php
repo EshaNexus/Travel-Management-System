@@ -7,18 +7,15 @@ function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-// returns the trimmed text, or "" if the value is not text (example: name[]=x)
 function clean($value) {
     return is_string($value) ? trim($value) : "";
 }
 
-// Already logged in as a customer: no need to register again
 if (isset($_SESSION["user_id"]) && $_SESSION["role"] == "customer") {
     header("Location: index.php");
     exit;
 }
 
-// default values, so the form can print them on the first load
 $name = "";
 $phone = "";
 $email = "";
@@ -26,7 +23,6 @@ $errors = [];
 $message = "";
 $messageType = "";
 
-// one-time message after the account is saved (see the redirect below)
 if (isset($_SESSION["account_created"])) {
     $message = "Account created successfully! You can sign in now.";
     $messageType = "success";
@@ -35,12 +31,11 @@ if (isset($_SESSION["account_created"])) {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    // 1. read the input
     $name = clean($_POST["name"] ?? "");
     $phone = clean($_POST["phone"] ?? "");
     $email = clean($_POST["email"] ?? "");
 
-    $password = $_POST["password"] ?? "";      // do not trim passwords
+    $password = $_POST["password"] ?? "";      
     $confirmPassword = $_POST["confirm-password"] ?? "";
 
     if (!is_string($password)) {
@@ -50,7 +45,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $confirmPassword = "";
     }
 
-    // 2. validate every field (same rules as the profile page)
     if ($name === "") {
         $errors["name"] = "Please enter your name.";
     } elseif (strlen($name) < 3 || strlen($name) > 50) {
@@ -70,7 +64,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $errors["email"] = "Email is not valid (example: name@gmail.com).";
     } else {
-        // the email must not belong to another user
         $email = strtolower($email);
         $stmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
         $stmt->bind_param("s", $email);
@@ -101,7 +94,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $errors["confirm"] = "Passwords do not match.";
     }
 
-    // 3. no errors: keep the valid data in a User object and save it
     if (empty($errors)) {
         $user = new User(0, $name, $phone, $email, "customer");
 
@@ -110,10 +102,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $newEmail = $user->getEmail();
         $newRole = $user->getRole();
 
-        // the password is saved as a hash, never as plain text
         $hash = password_hash($password, PASSWORD_DEFAULT);
 
-        // prepared statement = safe from SQL injection
         $stmt = $conn->prepare("INSERT INTO users (full_name, email, phone, role, password) VALUES (?, ?, ?, ?, ?)");
         $stmt->bind_param("sssss", $newName, $newEmail, $newPhone, $newRole, $hash);
         $stmt->execute();

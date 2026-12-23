@@ -2,9 +2,9 @@
 session_start();
 require "../../Model/db.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
+$timeout = 1800; 
 
-// Guard: only a logged in customer can open this page
+
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     header("Location: signin.php");
     exit;
@@ -23,7 +23,7 @@ function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-// Popular destinations (first 3 from the database)
+
 $destinations = [];
 $result = $conn->query("SELECT name, type, image FROM destinations ORDER BY id LIMIT 3");
 while ($row = $result->fetch_assoc()) {
@@ -46,14 +46,14 @@ while ($row = $result->fetch_assoc()) {
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
+    
     <header class="page-header">
         <h2>Travel Manager</h2><span>Customer panel</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
+
     <nav class="sidebar">
 
         <p class="menu-title">MENU</p>
@@ -75,13 +75,11 @@ while ($row = $result->fetch_assoc()) {
 
     <main>
 
-        <!-- Back button -->
         <div>
             <button type="button" class="back-btn" onclick="goBack('index.php')">&larr; Back</button>
         </div>
 
 
-        <!-- Hero: heading, search box and main photo -->
         <section class="hero">
 
             <div class="hero-text">
@@ -92,7 +90,6 @@ while ($row = $result->fetch_assoc()) {
 
                 <p>Hotel, transport, meals and activities in one package.</p>
 
-                <!-- The search is checked by PHP on destination.php -->
                 <form action="destination.php" method="get" id="searchForm" novalidate>
 
                     <label for="searchText">Where to?</label>
@@ -120,7 +117,6 @@ while ($row = $result->fetch_assoc()) {
         </section>
 
 
-        <!-- Popular destinations (printed from the database) -->
         <section class="section">
 
             <h3>Popular destinations</h3>
@@ -148,7 +144,6 @@ while ($row = $result->fetch_assoc()) {
         </section>
 
 
-        <!-- Special offers -->
         <section class="section">
 
             <h3>Special offers</h3>
@@ -192,7 +187,6 @@ while ($row = $result->fetch_assoc()) {
         </section>
 
 
-        <!-- About and contact -->
         <footer class="contact-box">
 
             <h3>About and contact</h3>

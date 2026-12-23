@@ -1,6 +1,5 @@
 <?php
-// Holds the valid profile data of one user (same idea as the Student class).
-// The password is NOT kept in this object. It is saved in the database as a hash.
+
 class User {
     private $id;
     private $name;
@@ -22,7 +21,7 @@ class User {
     public function getEmail() { return $this->email; }
     public function getRole() { return $this->role; }
 
-    // First letters of the name, for the avatar (example: Esha Maria -> EM)
+    
     public function getInitials() {
         $parts = explode(" ", $this->name);
         $initials = "";

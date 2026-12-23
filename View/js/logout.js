@@ -1,6 +1,4 @@
-// Logout page: counts down 5 seconds, then opens the sign in page.
-// The same file is used by View/html/logout.html and Controller/logout.php
-// (the "Sign in again" link already has the correct page name).
+
 
 var seconds = 5;
 

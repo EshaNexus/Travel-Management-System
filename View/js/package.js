@@ -48,14 +48,12 @@ document.getElementById("filterForm").onsubmit = function() {
 
     }
 
-    // the search is done with AJAX, so the page is not reloaded
     loadPackages(destination, price, duration, boxes);
 
     return false;
 
 };
 
-// AJAX: ask package_json.php for the packages, then show them as cards
 function loadPackages(destination, price, duration, boxes) {
 
     var errorBox = document.getElementById("message");
@@ -64,7 +62,6 @@ function loadPackages(destination, price, duration, boxes) {
 
     var cardGrid = document.getElementById("cardGrid");
 
-    // the filters are sent in the address (GET)
     var url = "../../Controller/package_json.php?destination=" + encodeURIComponent(destination) + "&price=" + encodeURIComponent(price) + "&duration=" + encodeURIComponent(duration);
 
     for (var i = 0; i < boxes.length; i++) {
@@ -83,7 +80,6 @@ function loadPackages(destination, price, duration, boxes) {
 
         if (this.readyState == 4 && this.status == 200) {
 
-            // turn the JSON text into a JavaScript object
             var data = JSON.parse(this.responseText);
 
             if (data.error) {
@@ -104,7 +100,6 @@ function loadPackages(destination, price, duration, boxes) {
 
             }
 
-            // one card for each package: use the values with a dot
             for (var j = 0; j < data.packages.length; j++) {
 
                 var p = data.packages[j];

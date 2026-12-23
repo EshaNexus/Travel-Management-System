@@ -1,15 +1,15 @@
 <?php
-header("Content-Type: application/json");   // tell the browser: this is JSON
+header("Content-Type: application/json");   
 session_start();
 require "../Model/db.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
+$timeout = 1800; 
 
 function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-// Guard: only a logged in customer can get the data
+
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     echo json_encode(array("error" => "Please sign in again."));
     exit;
@@ -22,7 +22,7 @@ if (time() - $_SESSION["login_time"] > $timeout) {
 
 $allowedTypes = ["All", "Beach", "Hills", "Tea garden", "Forest", "Island"];
 
-// Same rules as destination.php: search text and type
+
 $search = $_GET["search"] ?? "";
 $type = $_GET["type"] ?? "All";
 
@@ -48,14 +48,14 @@ if (!in_array($type, $allowedTypes, true)) {
     exit;
 }
 
-// prepared statement = safe from SQL injection
+
 $like = "%" . $search . "%";
 $stmt = $conn->prepare("SELECT name, type, description, image FROM destinations WHERE name LIKE ? AND (type = ? OR ? = 'All') ORDER BY id");
 $stmt->bind_param("sss", $like, $type, $type);
 $stmt->execute();
 $result = $stmt->get_result();
 
-// every text is escaped with e(), so JavaScript can put it into the page safely
+
 $list = array();
 while ($row = $result->fetch_assoc()) {
     $list[] = array(
@@ -68,4 +68,4 @@ while ($row = $result->fetch_assoc()) {
     );
 }
 
-echo json_encode(array("count" => count($list), "destinations" => $list));   // PHP array -> JSON text
+echo json_encode(array("count" => count($list), "destinations" => $list));   

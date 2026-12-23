@@ -14,14 +14,14 @@
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
+  
     <header class="page-header">
         <h2>Travel Manager</h2><span>Customer panel</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
+  
     <nav class="sidebar">
 
         <p class="menu-title">MENU</p>
@@ -42,7 +42,7 @@
 
     <main>
 
-        <!-- Back button -->
+        
         <div>
             <button type="button" class="back-btn" onclick="goBack('destination.html')">&larr; Back</button>
         </div>
@@ -53,7 +53,7 @@
         <p id="countText" class="count">Showing 4 of 4 packages</p>
 
 
-        <!-- Filters: destination, price, duration and activities -->
+        
         <form class="filter-box" action="../php/package.php" method="get" id="filterForm" novalidate>
 
             <div class="filter-item">
@@ -109,11 +109,9 @@
         </form>
 
 
-        <!-- Error message -->
         <p id="message" class="message"></p>
 
 
-        <!-- Package cards (later PHP will print these from the database) -->
         <section class="card-grid" id="cardGrid">
 
             <article class="card">

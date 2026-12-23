@@ -1,15 +1,15 @@
 <?php
-header("Content-Type: application/json");   // tell the browser: this is JSON
+header("Content-Type: application/json");   
 session_start();
 require "../Model/db.php";
 
-$timeout = 1800; // session lifetime in seconds (30 minutes)
+$timeout = 1800; 
 
 function e($value) {
     return htmlspecialchars($value, ENT_QUOTES, "UTF-8");
 }
 
-// Guard: only a logged in customer can get the data
+
 if (!isset($_SESSION["user_id"]) || $_SESSION["role"] != "customer") {
     echo json_encode(array("error" => "Please sign in again."));
     exit;
@@ -20,7 +20,7 @@ if (time() - $_SESSION["login_time"] > $timeout) {
     exit;
 }
 
-// Allowed values (whitelist), same as package.php
+
 $allowedDestinations = [];
 $result = $conn->query("SELECT name FROM destinations ORDER BY id");
 while ($row = $result->fetch_assoc()) {
@@ -30,13 +30,13 @@ $allowedPrices = ["Low", "Medium", "High"];
 $allowedDurations = ["2 days", "3 days", "4 days or more"];
 $allowedActivities = ["Riding", "Bungee jumping", "Paragliding"];
 
-// 1. read the filters
+
 $destination = $_GET["destination"] ?? "";
 $price = $_GET["price"] ?? "";
 $duration = $_GET["duration"] ?? "";
 $activities = $_GET["activity"] ?? [];
 
-// 2. validate the filters
+
 if (!is_string($destination) || ($destination !== "" && !in_array($destination, $allowedDestinations, true))) {
     echo json_encode(array("error" => "Please choose a valid destination."));
     exit;
@@ -64,14 +64,14 @@ foreach ($activities as $a) {
     }
 }
 
-// 3. read all packages from the database
+
 $allPackages = [];
 $result = $conn->query("SELECT id, name, destination, days, price, activities, images FROM packages ORDER BY id");
 while ($row = $result->fetch_assoc()) {
     $allPackages[] = $row;
 }
 
-// 4. keep only the packages that match the filters
+
 $list = array();
 foreach ($allPackages as $p) {
 
@@ -99,7 +99,6 @@ foreach ($allPackages as $p) {
         continue;
     }
 
-    // every ticked activity must be in the package
     $packageActivities = explode(",", $p["activities"]);
     $hasAll = true;
     foreach ($activities as $a) {
@@ -111,7 +110,7 @@ foreach ($allPackages as $p) {
         continue;
     }
 
-    // every text is escaped with e(), so JavaScript can put it into the page safely
+   
     $photos = explode(",", $p["images"]);
     $list[] = array(
         "id" => (int)$p["id"],
@@ -123,4 +122,4 @@ foreach ($allPackages as $p) {
     );
 }
 
-echo json_encode(array("count" => count($list), "total" => count($allPackages), "packages" => $list));   // PHP array -> JSON text
+echo json_encode(array("count" => count($list), "total" => count($allPackages), "packages" => $list));   

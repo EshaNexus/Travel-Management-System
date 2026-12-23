@@ -14,14 +14,14 @@
 <body>
 
 
-    <!-- Top bar: logo, panel name and logout button -->
+    
     <header class="page-header">
         <h2>Travel Manager</h2><span>Customer panel</span>
         <button type="button" onclick="logout()">Logout</button>
     </header>
 
 
-    <!-- Left side menu -->
+  
     <nav class="sidebar">
 
         <p class="menu-title">MENU</p>
@@ -42,7 +42,6 @@
 
     <main>
 
-        <!-- Back button -->
         <div>
             <button type="button" class="back-btn" onclick="goBack('package.html')">&larr; Back</button>
         </div>
@@ -53,7 +52,6 @@
         <p class="sub-text">Choose a hotel, transport and meal plan for your trip.</p>
 
 
-        <!-- Search box (the input and the button must stay side by side without a space) -->
         <form action="../php/services.php" method="get" id="searchForm" novalidate>
 
             <div class="search-row">
@@ -65,7 +63,6 @@
         </form>
 
 
-        <!-- Select one hotel, transport and meal (later PHP will print these cards from the database) -->
         <form action="../php/services.php" method="post" id="servicesForm" novalidate>
 
             <div class="services-row">
@@ -322,7 +319,6 @@
             </div>
 
 
-            <!-- Selected items -->
             <section class="summary">
 
                 <h3>Your selection</h3>

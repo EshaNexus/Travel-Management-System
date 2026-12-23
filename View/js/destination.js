@@ -32,21 +32,18 @@ document.getElementById("searchForm").onsubmit = function() {
 
     }
 
-    // the search is done with AJAX, so the page is not reloaded
     loadDestinations(text, type);
 
     return false;
 
 };
 
-// Choosing a type starts the same search (same checks as the Search button)
 document.getElementById("typeBox").onchange = function() {
 
     document.getElementById("searchForm").onsubmit();
 
 };
 
-// AJAX: ask destination_json.php for the destinations, then show them as cards
 function loadDestinations(text, type) {
 
     var errorBox = document.getElementById("message");
@@ -59,7 +56,6 @@ function loadDestinations(text, type) {
 
         if (this.readyState == 4 && this.status == 200) {
 
-            // turn the JSON text into a JavaScript object
             var data = JSON.parse(this.responseText);
 
             if (data.error) {
@@ -78,7 +74,6 @@ function loadDestinations(text, type) {
 
             }
 
-            // one card for each destination: use the values with a dot
             for (var i = 0; i < data.destinations.length; i++) {
 
                 var d = data.destinations[i];
